@@ -1,0 +1,12 @@
+/* Garde les imports Bootstrap si tu les as mis ici, sinon colle juste ça : */
+
+.card {
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px); /* La carte monte de 10 pixels */
+  filter: brightness(1.2);      /* La carte devient un peu plus lumineuse */
+  box-shadow: 0 10px 20px rgba(0, 255, 255, 0.2); /* Ajoute une petite lueur bleue */
+}
