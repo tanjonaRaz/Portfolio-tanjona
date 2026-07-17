@@ -11,6 +11,7 @@ import {
   FaUsers, FaHeart, FaComments, FaLightbulb, FaBookOpen, FaGamepad, 
   FaSeedling, FaBook, FaSchool, FaGraduationCap, FaEnvelope, FaMapMarkerAlt
 } from "react-icons/fa";
+import { FaReact } from "react-icons/fa6";
 
 /* ==========================================
    1. SOUS-COMPOSANT : NAVBAR (Responsive)
@@ -44,7 +45,7 @@ const Navigation = () => {
             <a href="#competences" className="text-decoration-none text-white opacity-75 hover-info px-2" onClick={() => setIsOpen(false)}>Compétences</a>
             <a href="#parcours" className="text-decoration-none text-white opacity-75 hover-info px-2" onClick={() => setIsOpen(false)}>Parcours & Projets</a>
             <a href="#contact" className="text-decoration-none text-white opacity-75 hover-info px-2" onClick={() => setIsOpen(false)}>Contact</a>
-            <button className="btn btn-outline-light border-0 ms-lg-2"><FaSun /></button>
+            
           </div>
         </div>
       </div>
@@ -236,6 +237,12 @@ const Parcours = () => {
       description: "Application web facilitant le suivi des formateurs, l'émargement des étudiants et la planification des modules de cours."
     },
     {
+      titre: "Gestion de centre de formation (JAVA)",
+      techno: "JAVA & Base de données",
+      icone: <FaReact className="text-warning fs-3" />,
+      description: "Application web facilitant le suivi des formateurs, l'émargement des étudiants et la planification des modules de cours."
+    },
+    {
       titre: "Gestion de centre de formation (C#)",
       techno: "Application Desktop C#",
       icone: <FaTerminal className="text-primary fs-3" />,
@@ -278,8 +285,6 @@ const Contact = () => {
   const socialLinks = [
     { nom: "LinkedIn", icone: <FaLinkedin />, url: "https://linkedin.com", badgeClass: "bg-primary" },
     { nom: "WhatsApp", icone: <FaWhatsapp />, url: "https://wa.me/261342717371", badgeClass: "bg-success" },
-    { nom: "Facebook", icone: <FaFacebook />, url: "https://facebook.com", badgeClass: "bg-info" },
-    { nom: "Instagram", icone: <FaInstagram />, url: "https://instagram.com", badgeClass: "bg-danger" },
     { nom: "GitHub", icone: <FaGithub />, url: "https://github.com", badgeClass: "bg-secondary" }
   ];
 
@@ -343,7 +348,7 @@ const Contact = () => {
                   <div className="bg-info rounded-3 p-2 d-flex align-items-center justify-content-center me-3" style={{ width: "35px", height: "35px" }}>
                     <FaEnvelope className="text-white" />
                   </div>
-                  <span className="text-secondary">tanjonah.razafy@gmail.com</span>
+                  <span className="text-secondary">tanjonarazafy12@gmail.com</span>
                 </div>
 
                 <div className="d-flex flex-wrap gap-2 mt-3">
@@ -367,27 +372,27 @@ const Contact = () => {
               <div className="row g-3">
                 
                 <div className="col-md-6">
-                  <label className="form-label small text-secondary fw-semibold">Nom complet *</label>
+                  <label className="form-label small text-secondary fw-semibold">Nom complet </label>
                   <input type="text" name="user_name" className="form-control" placeholder="Votre nom et prenom" required />
                 </div>
                 
                 <div className="col-md-6">
-                  <label className="form-label small text-secondary fw-semibold">Email *</label>
+                  <label className="form-label small text-secondary fw-semibold">Email </label>
                   <input type="email" name="user_email" className="form-control" placeholder="exemple@gmail.com" required />
                 </div>
 
                 <div className="col-md-6">
-                  <label className="form-label small text-secondary fw-semibold">Téléphone *</label>
+                  <label className="form-label small text-secondary fw-semibold">Téléphone </label>
                   <input type="text" name="user_phone" className="form-control" placeholder="+261 XX XX XXX XX" required />
                 </div>
 
                 <div className="col-md-6">
-                  <label className="form-label small text-secondary fw-semibold">Sujet *</label>
+                  <label className="form-label small text-secondary fw-semibold">Sujet </label>
                   <input type="text" name="subject" className="form-control" placeholder="Sujet" required />
                 </div>
 
                 <div className="col-12">
-                  <label className="form-label small text-secondary fw-semibold">Message *</label>
+                  <label className="form-label small text-secondary fw-semibold">Message </label>
                   <textarea name="message" className="form-control" rows="4" placeholder="Votre message..." required></textarea>
                 </div>
 
@@ -396,7 +401,7 @@ const Contact = () => {
                     type="submit" 
                     disabled={status === "sending"}
                     className="btn btn-info w-100 py-2.5 text-white fw-bold d-flex align-items-center justify-content-center gap-2 rounded-3"
-                    style={{ backgroundColor: "#00b4d8", border: "none" }}
+                    style={{ backgroundColor: "#0e1ce5", border: "none" }}
                   >
                     {status === "sending" ? "Envoi en cours..." : "Envoyer le message"} <FaPaperPlane />
                   </button>
@@ -404,10 +409,10 @@ const Contact = () => {
 
                 {/* Notifications visuelles */}
                 {status === "success" && (
-                  <div className="alert alert-success mt-3 text-center">Message envoyé avec succès ! Irahiko faly hovaliana haingana.</div>
+                  <div className="alert alert-success mt-3 text-center">Message envoyé avec succès ! </div>
                 )}
                 {status === "error" && (
-                  <div className="alert alert-danger mt-3 text-center">Une erreur est survenue, réessaie ou contacte-moi via WhatsApp.</div>
+                  <div className="alert alert-danger mt-3 text-center">Vous N'etes pas connecter sur internet , réessaie ou contacte-moi via WhatsApp.</div>
                 )}
 
               </div>
