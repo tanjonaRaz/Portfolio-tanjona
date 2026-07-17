@@ -2,7 +2,7 @@ import emailjs from "@emailjs/browser";
 import React, { useState, useRef } from "react"; // <-- Ajout de useRef ici !
 import "./App.css";
 // Assure-toi que ton image est bien dans src/assets/tanjona.jpeg
-import myphoto from "./assets/tanjona.jpeg"; 
+import myphoto from "./assets/Tanjona.jpeg"; 
 
 // IMPORT DES ICÔNES LOCALES (Fonctionnent sans connexion internet !)
 import { 
