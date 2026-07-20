@@ -1,17 +1,22 @@
+import React, { useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
-import React, { useState, useRef } from "react"; // <-- Ajout de useRef ici !
 import "./App.css";
-// Assure-toi que ton image est bien dans src/assets/tanjona.jpeg
-import myphoto from "./assets/Tanjona.jpeg"; 
 
-// IMPORT DES ICÔNES LOCALES (Fonctionnent sans connexion internet !)
+// Importations des images depuis le dossier assets
+import myphoto from "./assets/Tanjona.jpeg";
+import planteImg from "./assets/plante.png";
+import biblioImg from "./assets/biblio.png";
+import centreImg from "./assets/centre.png";
+import portfolioImg from "./assets/potfolio.png";
+
+// Importations des icônes react-icons
 import { 
-  FaCode, FaTerminal, FaDatabase, FaToolbox, FaSun, FaBars, FaChevronUp,
-  FaLinkedin, FaWhatsapp, FaFacebook, FaInstagram, FaGithub, FaPaperPlane,
+  FaCode, FaDatabase, FaPaintBrush, FaWrench, FaBars, FaChevronUp,
+  FaLinkedin, FaWhatsapp, FaGithub, FaPaperPlane,
   FaUsers, FaHeart, FaComments, FaLightbulb, FaBookOpen, FaGamepad, 
-  FaSeedling, FaBook, FaSchool, FaGraduationCap, FaEnvelope, FaMapMarkerAlt
+  FaMapMarkerAlt, FaUser, FaCalendarAlt, FaPhoneAlt, FaLanguage, 
+  FaCheckCircle, FaDownload, FaEnvelope 
 } from "react-icons/fa";
-import { FaReact } from "react-icons/fa6";
 
 /* ==========================================
    1. SOUS-COMPOSANT : NAVBAR (Responsive)
@@ -24,7 +29,10 @@ const Navigation = () => {
       <div className="container-fluid p-0 d-flex justify-content-between align-items-center">
         {/* Logo / Nom */}
         <div className="d-flex align-items-center">
-          <div className="rounded-circle border border-info d-flex align-items-center justify-content-center me-2" style={{width: '40px', height: '40px'}}>
+          <div 
+            className="rounded-circle border border-info d-flex align-items-center justify-content-center me-2" 
+            style={{ width: '40px', height: '40px' }}
+          >
             <small className="text-info fw-bold">TR</small>
           </div>
           <h5 className="mb-0 text-info fw-bold">Tanjona.R</h5>
@@ -34,6 +42,7 @@ const Navigation = () => {
         <button 
           className="btn btn-outline-light border-0 d-lg-none" 
           onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle navigation"
         >
           <FaBars size={20} />
         </button>
@@ -45,7 +54,6 @@ const Navigation = () => {
             <a href="#competences" className="text-decoration-none text-white opacity-75 hover-info px-2" onClick={() => setIsOpen(false)}>Compétences</a>
             <a href="#parcours" className="text-decoration-none text-white opacity-75 hover-info px-2" onClick={() => setIsOpen(false)}>Parcours & Projets</a>
             <a href="#contact" className="text-decoration-none text-white opacity-75 hover-info px-2" onClick={() => setIsOpen(false)}>Contact</a>
-            
           </div>
         </div>
       </div>
@@ -54,105 +62,231 @@ const Navigation = () => {
 };
 
 /* ==========================================
-   2. SOUS-COMPOSANT : HERO (Introduction)
+   2. SOUS-COMPOSANT : HERO
    ========================================== */
 const Hero = () => {
   return (
-    <section className="hero-container container text-center">
-      <h3 className="fw-light mb-1 text-white">Bonjour ! moi c'est...</h3>
-      <h1 className="display-3 fw-bold text-info mb-4">Tanjona RAZAFY</h1>
-      
-      {/* Liens rapides Réseaux Sociaux */}
-      <div className="d-flex justify-content-center gap-4 mb-4 fs-3 text-info opacity-75">
-        <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="text-info"><FaLinkedin /></a>
-        <a href="https://github.com" target="_blank" rel="noreferrer" className="text-info"><FaGithub /></a>
-        <a href="https://wa.me/261342717371" target="_blank" rel="noreferrer" className="text-info"><FaWhatsapp /></a>
-      </div>
-
-      <p className="text-secondary mb-5 fs-5">Passionné par le Développement Web / Logiciel |</p>
-
-      <div className="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-3 mb-5">
-        <a href="#parcours" className="btn btn-info text-white shadow px-4 py-2">Voir mes projets</a>
-        <a href="#contact" className="btn btn-outline-info text-white px-4 py-2">Me contacter</a>
-      </div>
-
-      {/* PHOTO AVEC BADGES FLOTTANTS */}
-      <div className="profile-img-container mx-auto">
-        <img src={myphoto} alt="Profil" className="main-profile-img" />
+    <section className="hero-container container py-5">
+      <div className="row align-items-center g-5">
         
-        <div className="floating-badge badge-web">
-          <FaCode className="me-2" /> 
-          <div>Développeur <br/> <small>Web/Mobile</small></div>
+        {/* COLONNE GAUCHE : Textes, boutons et réseaux sociaux */}
+        <div className="col-lg-7 text-start pe-lg-5">
+          <h5 className="fw-light mb-2 text-info">Bonjour, je suis</h5>
+          
+          <h1 className="display-3 fw-bold text-white mb-2">
+            Tanjona <span className="text-info">RAZAFY</span>
+          </h1>
+          
+          <h3 className="fw-semibold text-secondary mb-4">
+            Développeur Web & Logiciel
+          </h3>
+
+          <p className="text-secondary fs-5 mb-5" style={{ maxWidth: "540px", lineHeight: "1.7" }}>
+            Passionné par la création d'applications modernes, performantes et intuitives. Capable de mener un projet de la conception à la réalisation.
+          </p>
+
+          {/* Boutons d'action */}
+          <div className="d-flex flex-wrap align-items-center gap-3 mb-5">
+            <a href="#parcours" className="btn btn-info text-white shadow btn-custom">
+              Voir mes projets &rarr;
+            </a>
+            <a href="#contact" className="btn btn-outline-info text-white btn-custom">
+              Me contacter
+            </a>
+          </div>
+
+          {/* Réseaux sociaux */}
+          <div className="d-flex align-items-center gap-4 fs-4 text-info opacity-75 pt-2">
+            <a href="https://github.com" target="_blank" rel="noreferrer" className="text-info hover-info" aria-label="GitHub"><FaGithub /></a>
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="text-info hover-info" aria-label="LinkedIn"><FaLinkedin /></a>
+            <a href="https://wa.me/261342717371" target="_blank" rel="noreferrer" className="text-info hover-info" aria-label="WhatsApp"><FaWhatsapp /></a>
+          </div>
         </div>
-        
-        <div className="floating-badge badge-front">
-          <FaTerminal className="me-2" /> 
-          <div>Développeur <br/> <small>Back-end</small></div>
+
+        {/* COLONNE DROITE : Photo de profil */}
+        <div className="col-lg-5 text-center d-flex justify-content-center justify-content-lg-end">
+          <div className="profile-img-container">
+            <img src={myphoto} alt="Tanjona RAZAFY" className="main-profile-img" />
+          </div>
         </div>
-        
-        <div className="floating-badge badge-collab">
-          <FaUsers className="me-2" /> Prêt à collaborer
-        </div>
+
       </div>
     </section>
   );
 };
 
 /* ==========================================
-   3. SOUS-COMPOSANT : À PROPOS (Avec Soft Skills)
+   3. SOUS-COMPOSANT : À PROPOS (AVEC TIMELINE VERTICALE)
    ========================================== */
 const About = () => {
   const softSkills = [
-    { name: "Travail d'équipe", icone: <FaUsers className="text-info" /> },
-    { name: "Empathie", icone: <FaHeart className="text-danger" /> },
-    { name: "Communication", icone: <FaComments className="text-warning" /> },
-    { name: "Créativité", icone: <FaLightbulb className="text-success" /> },
-    { name: "Apprendre", icone: <FaBookOpen className="text-primary" /> },
-    { name: "Jeux Vidéo", icone: <FaGamepad className="text-secondary" /> }
+    { name: "Travail d'équipe", desc: "Collaboration efficace et esprit du collectif.", icone: <FaUsers /> },
+    { name: "Empathie", desc: "À l'écoute des besoins des utilisateurs et des collaborateurs.", icone: <FaHeart /> },
+    { name: "Communication", desc: "Échanges clairs, constructifs et transparents.", icone: <FaComments /> },
+    { name: "Créativité", desc: "Recherche de solutions innovantes et designs soignés.", icone: <FaLightbulb /> },
+    { name: "Apprentissage continu", desc: "Veille technologique constante et curiosité naturelle.", icone: <FaBookOpen /> },
+    { name: "Jeux Vidéo & Passion", desc: "Développement de la logique, de la stratégie et des réflexes.", icone: <FaGamepad /> }
   ];
 
   return (
     <section id="about" className="container py-5 mt-5">
-      <div className="text-center">
-        <h2 className="about-title mb-4">À PROPOS DE MOI</h2>
+      <div className="text-center mb-5">
+        <h2 className="fw-bold text-white border-start border-info ps-3 d-inline-block">À PROPOS DE MOI</h2>
+      </div>
+
+      <div className="row g-4 align-items-stretch">
         
-        <div className="row justify-content-center">
-          <div className="col-lg-9 text-start">
-            <p className="lead text-secondary lh-lg mb-5">
-              Je m'appelle <span className="name-box">Tanjona</span>, développeur front-end en formation. 
-              Passionné par la création d'interfaces modernes, je me spécialise dans l'utilisation 
-              de <b>React</b>, <b>Bootstrap CSS</b> et <b>Vite</b> pour concevoir des expériences web fluides. 
-              Curieux et motivé, j'aime progresser continuellement.
+        {/* COLONNE GAUCHE : PRÉSENTATION + STATS + BOUTON CV */}
+        <div className="col-lg-7 d-flex flex-column justify-content-between">
+          <div>
+            <p className="lead text-secondary lh-lg mb-4">
+              Je suis un <b className="text-info">Développeur Passionné</b> spécialisé dans la création d'interfaces modernes et performantes. Curieux et rigoureux, je me consacre à la conception d'expériences web fluides avec <b>React</b>, <b>Bootstrap CSS</b> et <b>Vite</b>, tout en renforçant constamment mes compétences en back-end et bases de données.
             </p>
+            <p className="text-secondary fs-5 mb-4">
+              Mon objectif est d'allier clarté du code et efficacité pour concevoir des applications fiables et évolutives.
+            </p>
+          </div>
 
-            {/* Grille des Soft Skills & Passions */}
-            <h4 className="text-white mb-4">Mes forces & intérêts</h4>
-            <div className="row g-3 mb-5">
-              {softSkills.map((skill, index) => (
-                <div key={index} className="col-6 col-md-4">
-                  <div className="card bg-dark border-secondary p-3 d-flex align-items-center gap-3 flex-row h-100">
-                    <div className="fs-4">{skill.icone}</div>
-                    <span className="text-light fw-semibold">{skill.name}</span>
-                  </div>
-                </div>
-              ))}
+          {/* CHIFFRES / STATISTIQUES */}
+          <div className="row text-center my-4 g-3">
+            <div className="col-4">
+              <h2 className="display-6 fw-bold text-info mb-0">2+</h2>
+              <small className="text-secondary text-uppercase fw-semibold" style={{ fontSize: "0.75rem" }}>Années de formation</small>
             </div>
-
-            {/* Carte Vision du Développement */}
-            <div className="philosophy-card shadow-lg mt-4">
-              <div className="philosophy-line"></div>
-              <div className="d-flex justify-content-between align-items-start mb-3">
-                <h4 className="text-info fw-bold mb-0">Ma vision du développement</h4>
-                <FaGraduationCap className="text-warning fs-3" />
-              </div>
-              <p className="text-secondary fs-5">
-                Je considère le développement comme un art structuré : comprendre le problème avant 
-                d’écrire la moindre ligne, privilégier la clarté à la complexité, et construire des solutions durables plutôt
-                <span className="highlight-blue"> que rapides.</span> Chaque projet est pour moi une opportunité d’apprendre,
-                d’améliorer ma logique <span className="highlight-blue">et de renforcer mes bases.</span>
-              </p>
+            <div className="col-4">
+              <h2 className="display-6 fw-bold text-info mb-0">5+</h2>
+              <small className="text-secondary text-uppercase fw-semibold" style={{ fontSize: "0.75rem" }}>Projets réalisés</small>
+            </div>
+            <div className="col-4">
+              <h2 className="display-6 fw-bold text-info mb-0">8+</h2>
+              <small className="text-secondary text-uppercase fw-semibold" style={{ fontSize: "0.75rem" }}>Technologies</small>
             </div>
           </div>
+
+          {/* BOUTON TÉLÉCHARGER CV */}
+          <div className="mb-4">
+            <a 
+              href="/cv.pdf" 
+              download="CV_RAZAFIMAPIANDRIARIVELO_Tanjoniaina.pdf" 
+              className="btn btn-info text-white fw-bold px-4 py-3 rounded-pill shadow-lg d-inline-flex align-items-center gap-2"
+              style={{ backgroundColor: "#00b4d8", border: "none" }}
+            >
+              <FaDownload /> Télécharger mon CV
+            </a>
+          </div>
+        </div>
+
+        {/* COLONNE DROITE : CARTE INFORMATIONS PERSONNELLES */}
+        <div className="col-lg-5">
+          <div className="card h-100 p-4 border-0 rounded-4 shadow-lg" style={{ backgroundColor: "#111a36", color: "#fff" }}>
+            <h4 className="fw-bold mb-4 text-info border-bottom border-secondary pb-3">Informations</h4>
+
+            <ul className="list-unstyled d-flex flex-column gap-3 mb-0">
+              <li className="d-flex align-items-start gap-3">
+                <FaUser className="text-info mt-1 fs-5" />
+                <div>
+                  <strong className="text-secondary d-block small">Nom complet</strong>
+                  <span className="fw-semibold">RAZAFIMAPIANDRIARIVELO Tanjoniaina David Fracklin</span>
+                </div>
+              </li>
+
+              <li className="d-flex align-items-center gap-3">
+                <FaCalendarAlt className="text-info fs-5" />
+                <div>
+                  <strong className="text-secondary d-block small">Âge</strong>
+                  <span className="fw-semibold">21 ans</span>
+                </div>
+              </li>
+
+              <li className="d-flex align-items-center gap-3">
+                <FaMapMarkerAlt className="text-info fs-5" />
+                <div>
+                  <strong className="text-secondary d-block small">Ville</strong>
+                  <span className="fw-semibold">Antsirabe</span>
+                </div>
+              </li>
+
+              <li className="d-flex align-items-center gap-3">
+                <FaEnvelope className="text-info fs-5" />
+                <div>
+                  <strong className="text-secondary d-block small">Email</strong>
+                  <a href="mailto:tanjonarazafy12@gmail.com" className="text-white text-decoration-none fw-semibold hover-info">
+                    tanjonarazafy12@gmail.com
+                  </a>
+                </div>
+              </li>
+
+              <li className="d-flex align-items-center gap-3">
+                <FaPhoneAlt className="text-info fs-5" />
+                <div>
+                  <strong className="text-secondary d-block small">Tél</strong>
+                  <a href="tel:+261342717371" className="text-white text-decoration-none fw-semibold">
+                    034 27 173 71
+                  </a>
+                </div>
+              </li>
+
+              <li className="d-flex align-items-center gap-3">
+                <FaBookOpen className="text-info fs-5" />
+                <div>
+                  <strong className="text-secondary d-block small">Niveau d'études</strong>
+                  <span className="fw-semibold">BAC +2 en Informatique</span>
+                </div>
+              </li>
+
+              <li className="d-flex align-items-center gap-3">
+                <FaLanguage className="text-info fs-5" />
+                <div>
+                  <strong className="text-secondary d-block small">Langues</strong>
+                  <span className="fw-semibold">Anglais, Français, Malagasy</span>
+                </div>
+              </li>
+
+              <li className="d-flex align-items-center gap-3 pt-2 border-top border-secondary">
+                <FaCheckCircle className="text-success fs-5" />
+                <div>
+                  <strong className="text-secondary d-block small">Disponibilité</strong>
+                  <span className="badge bg-success text-white">Immédiate</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      {/* TIMELINE VERTICALE DES FORCES & INTÉRÊTS */}
+      <div className="mt-5 pt-4">
+        <h4 className="text-white mb-5 text-center fw-bold">Mes forces & intérêts</h4>
+
+        <div className="vertical-timeline position-relative mx-auto" style={{ maxWidth: "750px" }}>
+          
+          {/* Ligne verticale néon */}
+          <div className="timeline-line"></div>
+
+          {/* Liste des éléments en vertical */}
+          {softSkills.map((skill, index) => (
+            <div key={index} className="timeline-item position-relative mb-4 ps-5">
+              
+              {/* Point lumineux sur la ligne */}
+              <div className="timeline-dot d-flex align-items-center justify-content-center">
+                <div className="timeline-dot-inner"></div>
+              </div>
+
+              {/* Carte de contenu */}
+              <div className="timeline-card p-4 rounded-4">
+                <div className="d-flex align-items-center gap-3 mb-2">
+                  <div className="timeline-icon text-info fs-4">
+                    {skill.icone}
+                  </div>
+                  <h5 className="text-white fw-bold mb-0">{skill.name}</h5>
+                </div>
+                <p className="text-secondary mb-0 small">{skill.desc}</p>
+              </div>
+
+            </div>
+          ))}
+
         </div>
       </div>
     </section>
@@ -163,48 +297,55 @@ const About = () => {
    4. SOUS-COMPOSANT : COMPÉTENCES
    ========================================== */
 const Competences = () => {
-  const categoriesComp = [
-    { 
-      titre: "Développement Web (Front-End)", 
-      icone: <FaCode className="text-white" />, 
-      techs: ["HTML", "CSS", "Bootstrap", "Tailwind", "JavaScript", "React JS", "Vue.js", "TypeScript"] 
+  const categories = [
+    {
+      titre: "Frontend",
+      icone: <FaCode />,
+      skills: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Vue.js", "Tailwind CSS", "Bootstrap5"]
     },
-    { 
-      titre: "Cadre Back-End", 
-      icone: <FaTerminal className="text-white" />, 
-      techs: ["PHP", "Java", "C#", "Python"] 
+    {
+      titre: "Backend",
+      icone: <FaDatabase />,
+      skills: ["PHP", "MySQL", "Node.js", "Python", "C#"]
     },
-    { 
-      titre: "Bases de données & SQL", 
-      icone: <FaDatabase className="text-white" />, 
-      techs: ["SQL", "MySQL", "SQLite", "PostgreSQL"] 
+    {
+      titre: "Design",
+      icone: <FaPaintBrush />,
+      skills: ["Canva", "Photoshop", "Figma", "Illustrator"]
     },
-    { 
-      titre: "Outils de travail", 
-      icone: <FaToolbox className="text-white" />, 
-      techs: ["GitHub", "Vercel", "VS Code", "GitLab", "Netlify", "Cursor"] 
+    {
+      titre: "Outils",
+      icone: <FaWrench />,
+      skills: ["Git", "GitHub", "Xamp", "Node.js", "VS Code"]
     }
   ];
 
   return (
     <section id="competences" className="container py-5">
-      <h2 className="fw-bold mb-5 border-start border-info ps-3 text-white">COMPÉTENCES</h2>
-      <div className="row">
-        {categoriesComp.map((cat, index) => (
-          <div key={index} className="col-md-6 mb-4">
-            <div className="card custom-card p-4 h-100">
-              <div className="d-flex align-items-center mb-3">
-                <div className="rounded-circle bg-info d-flex align-items-center justify-content-center shadow" style={{ width: '50px', height: '50px' }}>
-                  {cat.icone}
-                </div>
-                <h4 className="ms-3 mb-0 fw-bold text-white">{cat.titre}</h4>
+      <div className="text-center mb-5">
+        <h2 className="display-5 fw-bold text-white mb-2">Mes Compétences</h2>
+        <div className="title-underline mx-auto"></div>
+      </div>
+
+      <div className="row g-4 justify-content-center">
+        {categories.map((cat, idx) => (
+          <div key={idx} className="col-12 col-sm-6 col-lg-3">
+            <div className="skills-card text-center p-4 h-100 d-flex flex-column align-items-center">
+              
+              <div className="icon-box d-flex align-items-center justify-content-center mb-3">
+                {cat.icone}
               </div>
-              <div className="d-flex flex-wrap gap-2 mb-3">
-                {cat.techs.map((t, i) => (
-                  <span key={i} className="badge tech-badge rounded-2">{t}</span>
+
+              <h3 className="h4 fw-bold text-white mb-4">{cat.titre}</h3>
+
+              <div className="d-flex flex-wrap justify-content-center gap-2 mt-auto">
+                {cat.skills.map((skill, sIdx) => (
+                  <span key={sIdx} className="skill-pill">
+                    {skill}
+                  </span>
                 ))}
               </div>
-              <a href="#contact" className="text-info text-decoration-none small mt-auto">ME DEMANDER CONSEIL →</a>
+
             </div>
           </div>
         ))}
@@ -220,53 +361,71 @@ const Parcours = () => {
   const projets = [
     {
       titre: "Boutique de plantes en ligne",
-      techno: "PHP",
-      icone: <FaSeedling className="text-success fs-3" />,
-      description: "Conception et développement d'un site web e-commerce complet pour la vente et livraison de plantes d'intérieur."
+      description: "Conception et développement d'un site web e-commerce complet pour la vente et la livraison de plantes d'intérieur.",
+      techs: ["PHP", "HTML", "CSS", "Bootstrap", "JavaScript"],
+      image: planteImg,
     },
     {
-      titre: "Gestion d'application de bibliothèque",
-      techno: "Logiciel PHP",
-      icone: <FaBook className="text-info fs-3" />,
-      description: "Système interne de gestion permettant d'enregistrer les emprunts, de suivre le stock de livres et de gérer les abonnés."
+      titre: "Gestion de bibliothèque",
+      description: "Système interne de gestion permettant d'enregistrer les emprunts, de suivre le stock de livres et d'administrer les abonnés.",
+      techs: ["PHP", "CSS", "MySQL"],
+      image: biblioImg,
     },
     {
-      titre: "Gestion de centre de formation (PHP)",
-      techno: "PHP & Base de données",
-      icone: <FaSchool className="text-warning fs-3" />,
-      description: "Application web facilitant le suivi des formateurs, l'émargement des étudiants et la planification des modules de cours."
+      titre: "Gestion de centre de formation",
+      description: "Application C# facilitant le suivi des formateurs, l'émargement des étudiants et la gestion administrative du centre de formation.",
+      techs: ["C#", ".NET", "SQL Server"],
+      image: centreImg,
     },
     {
-      titre: "Gestion de centre de formation (JAVA)",
-      techno: "JAVA & Base de données",
-      icone: <FaReact className="text-warning fs-3" />,
-      description: "Application web facilitant le suivi des formateurs, l'émargement des étudiants et la planification des modules de cours."
-    },
-    {
-      titre: "Gestion de centre de formation (C#)",
-      techno: "Application Desktop C#",
-      icone: <FaTerminal className="text-primary fs-3" />,
-      description: "Développement d'une application lourde (.apk / .exe) optimisée pour la gestion administrative hors-ligne d'un établissement d'enseignement."
+      titre: "Mon Portfolio React",
+      description: "Création d'un portfolio moderne, interactif et responsive pour présenter mes compétences, mes projets et mon parcours.",
+      techs: ["React", "Vite", "Bootstrap", "CSS"],
+      image: portfolioImg,
     }
   ];
 
   return (
     <section id="parcours" className="container py-5">
-      <h2 className="fw-bold mb-5 border-start border-info ps-3 text-white">MON PARCOURS & RÉALISATIONS</h2>
-      <div className="row">
+      <div className="text-center mb-5">
+        <h2 className="fw-bold text-white border-start border-info ps-3 d-inline-block">
+          MES PROJETS
+        </h2>
+      </div>
+
+      <div className="row g-4">
         {projets.map((projet, index) => (
-          <div key={index} className="col-md-6 mb-4">
-            <div className="card custom-card p-4 h-100 border border-secondary bg-opacity-10">
-              <div className="d-flex align-items-center gap-3 mb-3">
-                <div className="p-3 bg-dark rounded-3 border border-secondary">
-                  {projet.icone}
-                </div>
-                <div>
-                  <h4 className="mb-0 fw-bold text-white">{projet.titre}</h4>
-                  <span className="badge bg-info text-white mt-1">{projet.techno}</span>
-                </div>
+          <div key={index} className="col-md-6 col-lg-4">
+            {/* Ajout de la classe project-card-custom pour fixer la hauteur */}
+            <div className="card project-card project-card-custom h-100 border-0 rounded-4 overflow-hidden shadow-lg">
+              
+              <div className="project-img-wrapper">
+                <img 
+                  src={projet.image} 
+                  alt={projet.titre} 
+                  className="project-img"
+                />
               </div>
-              <p className="text-secondary">{projet.description}</p>
+
+              <div className="card-body p-4 d-flex flex-column justify-content-between" style={{ backgroundColor: "#111a36" }}>
+                <div>
+                  <h4 className="fw-bold text-white mb-2 fs-5">{projet.titre}</h4>
+                  <p className="text-secondary small mb-3" style={{ lineHeight: "1.6" }}>
+                    {projet.description}
+                  </p>
+                </div>
+
+                {/* Badges des technologies (sans la section GitHub sous la ligne) */}
+                <div className="d-flex flex-wrap gap-2 mt-auto">
+                  {projet.techs.map((t, i) => (
+                    <span key={i} className="badge project-tech-badge">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+              </div>
+
             </div>
           </div>
         ))}
@@ -276,11 +435,11 @@ const Parcours = () => {
 };
 
 /* ==========================================
-   6. SOUS-COMPOSANT : CONTACT (Design 2 Cartes)
+   6. SOUS-COMPOSANT : CONTACT
    ========================================== */
 const Contact = () => {
   const formRef = useRef();
-  const [status, setStatus] = useState(""); // Pour afficher un message de succès ou d'erreur
+  const [status, setStatus] = useState("");
 
   const socialLinks = [
     { nom: "LinkedIn", icone: <FaLinkedin />, url: "https://linkedin.com", badgeClass: "bg-primary" },
@@ -297,12 +456,12 @@ const Contact = () => {
     const PUBLIC_KEY = "Kob9tQiN0GkjQmDrK";
 
     emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, PUBLIC_KEY)
-      .then((result) => {
+      .then(() => {
           setStatus("success");
-          formRef.current.reset(); // Vide le formulaire après envoi
+          formRef.current.reset();
       }, (error) => {
           setStatus("error");
-          console.log(error.text);
+          console.error("EmailJS Error:", error.text);
       });
   };
 
@@ -372,27 +531,27 @@ const Contact = () => {
               <div className="row g-3">
                 
                 <div className="col-md-6">
-                  <label className="form-label small text-secondary fw-semibold">Nom complet </label>
-                  <input type="text" name="user_name" className="form-control" placeholder="Votre nom et prenom" required />
+                  <label className="form-label small text-secondary fw-semibold">Nom complet</label>
+                  <input type="text" name="user_name" className="form-control" placeholder="Votre nom et prénom" required />
                 </div>
                 
                 <div className="col-md-6">
-                  <label className="form-label small text-secondary fw-semibold">Email </label>
+                  <label className="form-label small text-secondary fw-semibold">Email</label>
                   <input type="email" name="user_email" className="form-control" placeholder="exemple@gmail.com" required />
                 </div>
 
                 <div className="col-md-6">
-                  <label className="form-label small text-secondary fw-semibold">Téléphone </label>
+                  <label className="form-label small text-secondary fw-semibold">Téléphone</label>
                   <input type="text" name="user_phone" className="form-control" placeholder="+261 XX XX XXX XX" required />
                 </div>
 
                 <div className="col-md-6">
-                  <label className="form-label small text-secondary fw-semibold">Sujet </label>
+                  <label className="form-label small text-secondary fw-semibold">Sujet</label>
                   <input type="text" name="subject" className="form-control" placeholder="Sujet" required />
                 </div>
 
                 <div className="col-12">
-                  <label className="form-label small text-secondary fw-semibold">Message </label>
+                  <label className="form-label small text-secondary fw-semibold">Message</label>
                   <textarea name="message" className="form-control" rows="4" placeholder="Votre message..." required></textarea>
                 </div>
 
@@ -407,12 +566,11 @@ const Contact = () => {
                   </button>
                 </div>
 
-                {/* Notifications visuelles */}
                 {status === "success" && (
-                  <div className="alert alert-success mt-3 text-center">Message envoyé avec succès ! </div>
+                  <div className="alert alert-success mt-3 text-center">Message envoyé avec succès !</div>
                 )}
                 {status === "error" && (
-                  <div className="alert alert-danger mt-3 text-center">Vous N'etes pas connecter sur internet , réessaie ou contacte-moi via WhatsApp.</div>
+                  <div className="alert alert-danger mt-3 text-center">Vous n'êtes pas connecté à internet, réessayez ou contactez-moi via WhatsApp.</div>
                 )}
 
               </div>
@@ -449,14 +607,15 @@ const Portfolio = () => {
       <Contact />
 
       <footer className="text-center py-5 opacity-50">
-        <p>Toujours en apprentissage continu <span className="ms-2">📈</span></p>
+        <p>Toujours en apprentissage continuous <span className="ms-2">📈</span></p>
       </footer>
 
       {/* Bouton flottant retour en haut */}
       <button 
         onClick={scrollToTop}
         className="btn btn-info rounded-circle text-white shadow-lg d-flex align-items-center justify-content-center" 
-        style={{position: 'fixed', bottom: '20px', right: '20px', width: '50px', height: '50px', zIndex: 1000}}
+        style={{ position: 'fixed', bottom: '20px', right: '20px', width: '50px', height: '50px', zIndex: 1000 }}
+        aria-label="Retour en haut"
       >
         <FaChevronUp />
       </button>
