@@ -116,7 +116,7 @@ const Hero = () => {
 };
 
 /* ==========================================
-   3. SOUS-COMPOSANT : À PROPOS (AVEC TIMELINE VERTICALE)
+   3. SOUS-COMPOSANT : À PROPOS
    ========================================== */
 const About = () => {
   const softSkills = [
@@ -163,7 +163,7 @@ const About = () => {
             </div>
           </div>
 
-          {/* BOUTON TÉLÉCHARGER CV */}
+          {/* 📍 LE CODE DU BOUTON TÉLÉCHARGER LE CV EST ICI : */}
           <div className="mb-4">
             <a 
               href="/cv.pdf" 
@@ -396,7 +396,6 @@ const Parcours = () => {
       <div className="row g-4">
         {projets.map((projet, index) => (
           <div key={index} className="col-md-6 col-lg-4">
-            {/* Ajout de la classe project-card-custom pour fixer la hauteur */}
             <div className="card project-card project-card-custom h-100 border-0 rounded-4 overflow-hidden shadow-lg">
               
               <div className="project-img-wrapper">
@@ -415,7 +414,6 @@ const Parcours = () => {
                   </p>
                 </div>
 
-                {/* Badges des technologies (sans la section GitHub sous la ligne) */}
                 <div className="d-flex flex-wrap gap-2 mt-auto">
                   {projet.techs.map((t, i) => (
                     <span key={i} className="badge project-tech-badge">
@@ -607,7 +605,7 @@ const Portfolio = () => {
       <Contact />
 
       <footer className="text-center py-5 opacity-50">
-        <p>Toujours en apprentissage continuous <span className="ms-2">📈</span></p>
+        <p>Toujours en apprentissage continu <span className="ms-2">📈</span></p>
       </footer>
 
       {/* Bouton flottant retour en haut */}
