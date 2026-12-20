@@ -1,5 +1,5 @@
 /* ==========================================
-   1. VARIABLES & STYLES GÉNÉRAUX
+   1. VARIABLES (thème sombre par défaut) & STYLES GÉNÉRAUX
    ========================================== */
 :root {
   --bg-primary: #0b132b;
@@ -7,14 +7,88 @@
   --color-cyan: #00b4d8;
   --color-blue: #0e1ce5;
   --color-cyan-glow: rgba(0, 180, 216, 0.4);
+  --text-main: #ffffff;
   --text-muted: #a0aec0;
+  --accent-text: #00b4d8;
+  --card-border: rgba(255, 255, 255, 0.05);
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --pill-bg: rgba(255, 255, 255, 0.08);
+  --pill-text: #e2e8f0;
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-bg-focus: rgba(255, 255, 255, 0.08);
+  --input-border: rgba(255, 255, 255, 0.1);
+  --input-placeholder: #6c757d;
+  color-scheme: dark;
+}
+
+/* ==========================================
+   THÈME CLAIR
+   ========================================== */
+[data-theme="light"] {
+  --bg-primary: #f4f7fb;
+  --bg-card: #ffffff;
+  --color-cyan: #0096c7;
+  --color-blue: #0e1ce5;
+  --color-cyan-glow: rgba(0, 150, 199, 0.35);
+  --text-main: #0b132b;
+  --text-muted: #475569;
+  --accent-text: #0077b6;
+  --card-border: rgba(11, 19, 43, 0.08);
+  --card-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  --pill-bg: rgba(11, 19, 43, 0.06);
+  --pill-text: #1e293b;
+  --input-bg: #f8fafc;
+  --input-bg-focus: #ffffff;
+  --input-border: rgba(11, 19, 43, 0.15);
+  --input-placeholder: #94a3b8;
+  color-scheme: light;
+}
+
+/* Les classes Bootstrap « blanc / gris / cyan » deviennent lisibles sur fond clair */
+[data-theme="light"] .text-white { color: var(--text-main) !important; }
+[data-theme="light"] .text-secondary { color: var(--text-muted) !important; }
+[data-theme="light"] .text-info { color: var(--accent-text) !important; }
+
+/* Mais le texte reste blanc sur les boutons, badges et pastilles colorées */
+[data-theme="light"] .btn.text-white,
+[data-theme="light"] .badge.text-white,
+[data-theme="light"] .bg-info .text-white { color: #ffffff !important; }
+
+[data-theme="light"] .btn-info {
+  --bs-btn-bg: #0096c7;
+  --bs-btn-border-color: #0096c7;
+  --bs-btn-hover-bg: #0077b6;
+  --bs-btn-hover-border-color: #0077b6;
+  --bs-btn-active-bg: #0077b6;
+  --bs-btn-active-border-color: #0077b6;
+  background-color: #0096c7;
+  border-color: #0096c7;
+}
+[data-theme="light"] .btn-info:hover { background-color: #0077b6; border-color: #0077b6; }
+
+[data-theme="light"] .btn-outline-info {
+  --bs-btn-border-color: #0077b6;
+  --bs-btn-hover-bg: #0077b6;
+  --bs-btn-hover-border-color: #0077b6;
+  --bs-btn-active-bg: #0077b6;
+}
+[data-theme="light"] .btn-outline-info.text-white { color: var(--text-main) !important; }
+[data-theme="light"] .btn-outline-info.text-white:hover { color: #ffffff !important; }
+
+[data-theme="light"] .btn-outline-light { color: var(--text-main); }
+[data-theme="light"] .border-secondary { border-color: rgba(11, 19, 43, 0.15) !important; }
+
+[data-theme="light"] .card:hover {
+  filter: none;
+  box-shadow: 0 10px 24px rgba(0, 119, 182, 0.18);
 }
 
 body {
   background-color: var(--bg-primary);
-  color: #ffffff;
+  color: var(--text-main);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Transitions douces */
@@ -25,6 +99,49 @@ a, button {
 .hover-info:hover {
   color: var(--color-cyan) !important;
   transform: translateY(-2px);
+}
+
+/* ==========================================
+   BOUTONS LANGUE ET THÈME (barre de navigation)
+   ========================================== */
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--color-cyan);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lang-switch button {
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.lang-switch button.active {
+  background: var(--color-cyan);
+  color: #ffffff;
+}
+
+.theme-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--color-cyan);
+  background: transparent;
+  color: var(--accent-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background: var(--color-cyan);
+  color: #ffffff;
 }
 
 /* ==========================================
@@ -81,19 +198,19 @@ a, button {
 
 /* Titre principal de chaque carte (ex: Travail d'équipe, Empathie, etc.) */
 .timeline-card h5 {
-  font-size: 1.25rem !important; /* Augmente la taille du titre */
+  font-size: 1.25rem !important;
   font-weight: 700;
 }
 
 /* Description sous le titre */
 .timeline-card p {
-  font-size: 1rem !important; /* Passe de small (0.875rem) à une taille standard plus lisible */
-  line-height: 1.6; /* Améliore l'espacement des lignes */
+  font-size: 1rem !important;
+  line-height: 1.6;
 }
 
 /* Icône à côté du titre */
 .timeline-icon {
-  font-size: 1.5rem !important; /* Agrandit légèrement l'icône pour s'aligner au texte */
+  font-size: 1.5rem !important;
 }
 
 .timeline-item:hover {
@@ -125,7 +242,7 @@ a, button {
 .timeline-card {
   background-color: var(--bg-card);
   border: 1px solid rgba(0, 180, 216, 0.15);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--card-shadow);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -135,7 +252,7 @@ a, button {
 }
 
 /* ==========================================
-   4. COMPÉTENCES (CARTS & PILLS)
+   4. COMPÉTENCES (CARTES & PILLS)
    ========================================== */
 .title-underline {
   width: 60px;
@@ -147,7 +264,8 @@ a, button {
 .skills-card {
   background-color: var(--bg-card);
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
@@ -161,18 +279,18 @@ a, button {
   height: 60px;
   border-radius: 50%;
   background: rgba(0, 180, 216, 0.1);
-  color: var(--color-cyan);
+  color: var(--accent-text);
   font-size: 1.5rem;
 }
 
 .skill-pill {
-  background-color: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
+  background-color: var(--pill-bg);
+  color: var(--pill-text);
   padding: 6px 14px;
   border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 500;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--card-border);
 }
 
 /* ==========================================
@@ -180,7 +298,7 @@ a, button {
    ========================================== */
 .project-card {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--card-border) !important;
 }
 
 /* Hauteur personnalisée pour des cartes plus grandes/élancées */
@@ -191,6 +309,10 @@ a, button {
 .project-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-theme="light"] .project-card:hover {
+  box-shadow: 0 10px 25px rgba(0, 119, 182, 0.2) !important;
 }
 
 .project-img-wrapper {
@@ -212,7 +334,7 @@ a, button {
 
 .project-tech-badge {
   background-color: rgba(0, 180, 216, 0.15) !important;
-  color: var(--color-cyan) !important;
+  color: var(--accent-text) !important;
   font-weight: 500;
   border: 1px solid rgba(0, 180, 216, 0.3);
 }
@@ -221,22 +343,22 @@ a, button {
    6. CONTACT & FORMULAIRE
    ========================================== */
 .contact-form .form-control {
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text-main);
   border-radius: 8px;
   padding: 10px 14px;
 }
 
 .contact-form .form-control:focus {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: var(--input-bg-focus);
   border-color: var(--color-cyan);
-  color: #fff;
+  color: var(--text-main);
   box-shadow: 0 0 8px var(--color-cyan-glow);
 }
 
 .contact-form .form-control::placeholder {
-  color: #6c757d;
+  color: var(--input-placeholder);
 }
 
 /* ==========================================
@@ -246,7 +368,7 @@ a, button {
   .hero-container {
     text-align: center !important;
   }
-  
+
   .hero-container .col-lg-7 {
     text-align: center !important;
     padding-right: 12px !important;
