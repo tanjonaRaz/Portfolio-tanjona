@@ -1,6 +1,11 @@
 import React, { useState, useRef, useEffect, useLayoutEffect, useMemo, createContext, useContext } from "react";
 import emailjs from "@emailjs/browser";
 import "./App.css";
+import "./effects.css";
+import Intro from "./Intro";
+import FloatingCode from "./FloatingCode";
+import CaseStudy from "./CaseStudy";
+import TiltCard from "./TiltCard";
 
 // Importations des images depuis le dossier assets
 import myphoto from "./assets/Tanjona.jpeg";
@@ -126,6 +131,8 @@ const translations = {
     },
     footer: "Toujours en apprentissage continu",
     backToTop: "Retour en haut",
+    caseLink: "Voir l'étude de cas",
+    intro: { skip: "Passer" },
   },
 
   en: {
@@ -231,6 +238,8 @@ const translations = {
     },
     footer: "Always learning",
     backToTop: "Back to top",
+    caseLink: "View the case study",
+    intro: { skip: "Skip" },
   },
 };
 
@@ -343,14 +352,15 @@ const Hero = () => {
 
   return (
     <section className="hero-container container py-5">
+      <FloatingCode />
       <div className="row align-items-center g-5">
 
         {/* COLONNE GAUCHE : Textes, boutons et réseaux sociaux */}
         <div className="col-lg-7 text-start pe-lg-5">
-          <h5 className="fw-light mb-2 text-info">{t.hero.hello}</h5>
+          <h5 className="hero-kicker fw-light mb-2 text-info">{t.hero.hello}</h5>
 
-          <h1 className="display-3 fw-bold text-white mb-2">
-            Tanjona <span className="text-info">RAZAFY</span>
+          <h1 className="hero-name display-3 fw-bold mb-2">
+            Tanjona <span>RAZAFY</span>
           </h1>
 
           <h3 className="fw-semibold text-secondary mb-4">
@@ -373,8 +383,8 @@ const Hero = () => {
 
           {/* Réseaux sociaux */}
           <div className="d-flex align-items-center gap-4 fs-4 text-info opacity-75 pt-2">
-            <a href="https://github.com" target="_blank" rel="noreferrer" className="text-info hover-info" aria-label="GitHub"><FaGithub /></a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="text-info hover-info" aria-label="LinkedIn"><FaLinkedin /></a>
+            <a href="https://github.com/tanjonaRaz" target="_blank" rel="noreferrer" className="text-info hover-info" aria-label="GitHub"><FaGithub /></a>
+            <a href="https://www.linkedin.com/in/tanjona-razafy-602955457/" target="_blank" rel="noreferrer" className="text-info hover-info" aria-label="LinkedIn"><FaLinkedin /></a>
             <a href="https://wa.me/261342717371" target="_blank" rel="noreferrer" className="text-info hover-info" aria-label="WhatsApp"><FaWhatsapp /></a>
           </div>
         </div>
@@ -437,7 +447,7 @@ const About = () => {
               href="/cv.pdf"
               download="CV_RAZAFIMAPIANDRIARIVELO_Tanjoniaina.pdf"
               className="btn btn-info text-white fw-bold px-4 py-3 rounded-pill shadow-lg d-inline-flex align-items-center gap-2"
-              style={{ backgroundColor: "#00b4d8", border: "none" }}
+             
             >
               <FaDownload /> {a.downloadCv}
             </a>
@@ -620,7 +630,7 @@ const Competences = () => {
    5. SOUS-COMPOSANT : PARCOURS & RÉALISATIONS
    ========================================== */
 const PROJECT_DATA = [
-  { id: "yaya", techs: ["React Native", "Expo", "TypeScript", "Supabase", "PostgreSQL", "Firebase", "React", "Vite"], image: yayaImg },
+  { id: "yaya", caseStudy: "#yaya", techs: ["React Native", "Expo", "TypeScript", "Supabase", "PostgreSQL", "Firebase", "React", "Vite"], image: yayaImg },
   { id: "plantes", techs: ["PHP", "HTML", "CSS", "Bootstrap", "JavaScript"], image: planteImg },
   { id: "biblio", techs: ["PHP", "CSS", "MySQL"], image: biblioImg },
   { id: "centre", techs: ["C#", ".NET", "SQL Server"], image: centreImg },
@@ -643,7 +653,7 @@ const Parcours = () => {
           const text = t.projects.items[projet.id];
           return (
             <div key={projet.id} className="col-md-6 col-lg-4">
-              <div className="card project-card project-card-custom h-100 border-0 rounded-4 overflow-hidden shadow-lg">
+              <TiltCard className="card project-card project-card-custom h-100 border-0 rounded-4 overflow-hidden shadow-lg">
 
                 <div className="project-img-wrapper">
                   <img
@@ -669,9 +679,15 @@ const Parcours = () => {
                     ))}
                   </div>
 
+                  {projet.caseStudy && (
+                    <a href={projet.caseStudy} className="cs-link">
+                      {t.caseLink} &rarr;
+                    </a>
+                  )}
+
                 </div>
 
-              </div>
+              </TiltCard>
             </div>
           );
         })}
@@ -690,9 +706,9 @@ const Contact = () => {
   const [status, setStatus] = useState("");
 
   const socialLinks = [
-    { nom: "LinkedIn", icone: <FaLinkedin />, url: "https://linkedin.com", badgeClass: "bg-primary" },
+    { nom: "LinkedIn", icone: <FaLinkedin />, url: "https://www.linkedin.com/in/tanjona-razafy-602955457/", badgeClass: "bg-primary" },
     { nom: "WhatsApp", icone: <FaWhatsapp />, url: "https://wa.me/261342717371", badgeClass: "bg-success" },
-    { nom: "GitHub", icone: <FaGithub />, url: "https://github.com", badgeClass: "bg-secondary" }
+    { nom: "GitHub", icone: <FaGithub />, url: "https://github.com/tanjonaRaz", badgeClass: "bg-secondary" }
   ];
 
   const sendEmail = (e) => {
@@ -808,7 +824,7 @@ const Contact = () => {
                     type="submit"
                     disabled={status === "sending"}
                     className="btn btn-info w-100 py-2.5 text-white fw-bold d-flex align-items-center justify-content-center gap-2 rounded-3"
-                    style={{ backgroundColor: "#0e1ce5", border: "none" }}
+                   
                   >
                     {status === "sending" ? c.sending : c.send} <FaPaperPlane />
                   </button>
@@ -866,7 +882,8 @@ const Portfolio = () => {
 
   return (
     <SiteContext.Provider value={value}>
-      <div className="container-fluid p-0" style={{ backgroundColor: "var(--bg-primary)", color: "var(--text-main)", minHeight: "100vh" }}>
+      <Intro skipLabel={value.t.intro.skip} />
+      <div className="container-fluid p-0" style={{ color: "var(--text-main)", minHeight: "100vh" }}>
 
         <Navigation />
 
@@ -877,6 +894,8 @@ const Portfolio = () => {
         <Competences />
 
         <Parcours />
+
+        <CaseStudy lang={lang} />
 
         <Contact />
 

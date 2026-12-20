@@ -1,23 +1,32 @@
 /* ==========================================
-   1. VARIABLES (thème sombre par défaut) & STYLES GÉNÉRAUX
+   1. THÈME SOMBRE (par défaut) : noir bleuté, néon bleu / violet / cyan, touches roses
    ========================================== */
 :root {
-  --bg-primary: #0b132b;
-  --bg-card: #111a36;
-  --color-cyan: #00b4d8;
-  --color-blue: #0e1ce5;
-  --color-cyan-glow: rgba(0, 180, 216, 0.4);
-  --text-main: #ffffff;
-  --text-muted: #a0aec0;
-  --accent-text: #00b4d8;
-  --card-border: rgba(255, 255, 255, 0.05);
-  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-  --pill-bg: rgba(255, 255, 255, 0.08);
-  --pill-text: #e2e8f0;
-  --input-bg: rgba(255, 255, 255, 0.05);
-  --input-bg-focus: rgba(255, 255, 255, 0.08);
-  --input-border: rgba(255, 255, 255, 0.1);
-  --input-placeholder: #6c757d;
+  --bg-primary: #050816;
+  --bg-card: #0a1024;
+  --color-cyan: #00c8ff;
+  --color-blue: #5b6bff;
+  --color-violet: #8b5cf6;
+  --color-pink: #ff4d8d;
+  --color-cyan-glow: rgba(0, 200, 255, 0.4);
+  --text-main: #f4f6ff;
+  --text-muted: #8b93ad;
+  --accent-text: #22d3ee;
+  --card-border: rgba(91, 107, 255, 0.18);
+  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --pill-bg: rgba(91, 107, 255, 0.12);
+  --pill-text: #d6dcff;
+  --input-bg: rgba(255, 255, 255, 0.04);
+  --input-bg-focus: rgba(255, 255, 255, 0.07);
+  --input-border: rgba(91, 107, 255, 0.25);
+  --input-placeholder: #6b7390;
+  --grid: rgba(91, 107, 255, 0.06);
+  --glow-1: rgba(91, 107, 255, 0.22);
+  --glow-2: rgba(0, 200, 255, 0.1);
+  --glow-3: rgba(255, 77, 141, 0.08);
+  --name-gradient: linear-gradient(95deg, #ffffff 0%, #b9a8ff 30%, #5b8bff 62%, #00d4ff 100%);
+  --btn-gradient: linear-gradient(90deg, #3b82f6, #7c5cff);
+  --btn-glow: 0 0 22px rgba(91, 107, 255, 0.45);
   color-scheme: dark;
 }
 
@@ -25,66 +34,95 @@
    THÈME CLAIR
    ========================================== */
 [data-theme="light"] {
-  --bg-primary: #f4f7fb;
+  --bg-primary: #f4f6ff;
   --bg-card: #ffffff;
   --color-cyan: #0096c7;
-  --color-blue: #0e1ce5;
-  --color-cyan-glow: rgba(0, 150, 199, 0.35);
-  --text-main: #0b132b;
-  --text-muted: #475569;
+  --color-blue: #5b4bff;
+  --color-violet: #7c3aed;
+  --color-pink: #d6246e;
+  --color-cyan-glow: rgba(79, 70, 229, 0.25);
+  --text-main: #0b1020;
+  --text-muted: #4b5470;
   --accent-text: #0077b6;
-  --card-border: rgba(11, 19, 43, 0.08);
+  --card-border: rgba(11, 16, 32, 0.09);
   --card-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
-  --pill-bg: rgba(11, 19, 43, 0.06);
-  --pill-text: #1e293b;
+  --pill-bg: rgba(79, 70, 229, 0.08);
+  --pill-text: #1e2340;
   --input-bg: #f8fafc;
   --input-bg-focus: #ffffff;
-  --input-border: rgba(11, 19, 43, 0.15);
+  --input-border: rgba(11, 16, 32, 0.15);
   --input-placeholder: #94a3b8;
+  --grid: rgba(79, 70, 229, 0.06);
+  --glow-1: rgba(124, 92, 255, 0.12);
+  --glow-2: rgba(0, 150, 199, 0.08);
+  --glow-3: rgba(214, 36, 110, 0.05);
+  --name-gradient: linear-gradient(95deg, #0b1020 0%, #4f46e5 50%, #0096c7 100%);
+  --btn-glow: 0 6px 18px rgba(79, 70, 229, 0.3);
   color-scheme: light;
 }
 
-/* Les classes Bootstrap « blanc / gris / cyan » deviennent lisibles sur fond clair */
+/* Les classes Bootstrap « blanc / gris / cyan » suivent le thème */
+.text-info { color: var(--accent-text) !important; }
+.border-info { border-color: var(--color-cyan) !important; }
+
 [data-theme="light"] .text-white { color: var(--text-main) !important; }
 [data-theme="light"] .text-secondary { color: var(--text-muted) !important; }
-[data-theme="light"] .text-info { color: var(--accent-text) !important; }
+.text-secondary { color: var(--text-muted) !important; }
 
 /* Mais le texte reste blanc sur les boutons, badges et pastilles colorées */
-[data-theme="light"] .btn.text-white,
-[data-theme="light"] .badge.text-white,
-[data-theme="light"] .bg-info .text-white { color: #ffffff !important; }
+.btn.text-white,
+.badge.text-white,
+.bg-info .text-white { color: #ffffff !important; }
 
-[data-theme="light"] .btn-info {
-  --bs-btn-bg: #0096c7;
-  --bs-btn-border-color: #0096c7;
-  --bs-btn-hover-bg: #0077b6;
-  --bs-btn-hover-border-color: #0077b6;
-  --bs-btn-active-bg: #0077b6;
-  --bs-btn-active-border-color: #0077b6;
-  background-color: #0096c7;
-  border-color: #0096c7;
+/* Boutons : dégradé bleu / violet avec lueur */
+.btn.btn-info {
+  background: var(--btn-gradient);
+  border: none;
+  color: #ffffff;
+  box-shadow: var(--btn-glow);
 }
-[data-theme="light"] .btn-info:hover { background-color: #0077b6; border-color: #0077b6; }
 
-[data-theme="light"] .btn-outline-info {
-  --bs-btn-border-color: #0077b6;
-  --bs-btn-hover-bg: #0077b6;
-  --bs-btn-hover-border-color: #0077b6;
-  --bs-btn-active-bg: #0077b6;
+.btn.btn-info:hover,
+.btn.btn-info:focus,
+.btn.btn-info:active {
+  background: var(--btn-gradient);
+  color: #ffffff;
+  filter: brightness(1.12);
 }
-[data-theme="light"] .btn-outline-info.text-white { color: var(--text-main) !important; }
-[data-theme="light"] .btn-outline-info.text-white:hover { color: #ffffff !important; }
+
+.btn.btn-outline-info {
+  background: transparent;
+  border: 1px solid rgba(91, 107, 255, 0.7);
+  color: var(--text-main) !important;
+}
+
+.btn.btn-outline-info:hover {
+  background: rgba(91, 107, 255, 0.18);
+  border-color: var(--color-blue);
+  color: var(--text-main) !important;
+  box-shadow: var(--btn-glow);
+}
 
 [data-theme="light"] .btn-outline-light { color: var(--text-main); }
-[data-theme="light"] .border-secondary { border-color: rgba(11, 19, 43, 0.15) !important; }
+[data-theme="light"] .border-secondary { border-color: rgba(11, 16, 32, 0.15) !important; }
 
 [data-theme="light"] .card:hover {
   filter: none;
-  box-shadow: 0 10px 24px rgba(0, 119, 182, 0.18);
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.18);
 }
+
+/* Mots importants en rose dans les textes d'introduction */
+.lead b:not(.text-info) { color: var(--color-pink); font-weight: 600; }
 
 body {
   background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(900px 520px at 88% 4%, var(--glow-1), transparent 62%),
+    radial-gradient(700px 520px at 4% 38%, var(--glow-2), transparent 62%),
+    radial-gradient(600px 420px at 70% 72%, var(--glow-3), transparent 62%),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: auto, auto, auto, 56px 56px, 56px 56px;
   color: var(--text-main);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   overflow-x: hidden;
@@ -106,7 +144,7 @@ a, button {
    ========================================== */
 .lang-switch {
   display: inline-flex;
-  border: 1px solid var(--color-cyan);
+  border: 1px solid var(--color-blue);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -122,7 +160,7 @@ a, button {
 }
 
 .lang-switch button.active {
-  background: var(--color-cyan);
+  background: var(--btn-gradient);
   color: #ffffff;
 }
 
@@ -130,7 +168,7 @@ a, button {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid var(--color-cyan);
+  border: 1px solid var(--color-blue);
   background: transparent;
   color: var(--accent-text);
   display: inline-flex;
@@ -140,7 +178,7 @@ a, button {
 }
 
 .theme-btn:hover {
-  background: var(--color-cyan);
+  background: var(--btn-gradient);
   color: #ffffff;
 }
 
@@ -149,8 +187,31 @@ a, button {
    ========================================== */
 .btn-custom {
   padding: 0.75rem 1.75rem;
-  border-radius: 30px;
+  border-radius: 8px;
   font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.hero-kicker {
+  font-family: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 0.9rem;
+}
+
+/* Le nom en dégradé, comme un néon */
+.hero-name {
+  background: var(--name-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+}
+
+.hero-name span {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 .profile-img-container {
@@ -159,8 +220,8 @@ a, button {
   height: 280px;
   border-radius: 50%;
   padding: 8px;
-  background: linear-gradient(135deg, var(--color-cyan), var(--color-blue));
-  box-shadow: 0 0 25px var(--color-cyan-glow);
+  background: linear-gradient(135deg, var(--color-cyan), var(--color-violet), var(--color-pink));
+  box-shadow: 0 0 30px var(--color-cyan-glow);
 }
 
 .main-profile-img {
@@ -177,38 +238,30 @@ a, button {
   padding: 20px 0;
 }
 
-/* La ligne verticale centrale */
 .timeline-line {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 20px;
   width: 3px;
-  background: linear-gradient(180deg, var(--color-cyan), var(--color-blue));
-  box-shadow: 0 0 10px var(--color-cyan);
+  background: linear-gradient(180deg, var(--color-cyan), var(--color-violet), var(--color-pink));
+  box-shadow: 0 0 10px var(--color-cyan-glow);
 }
 
 .timeline-item {
   transition: transform 0.3s ease;
 }
 
-/* ==========================================
-   AJUSTEMENT TAILLE TEXTE : FORCES & INTÉRÊTS
-   ========================================== */
-
-/* Titre principal de chaque carte (ex: Travail d'équipe, Empathie, etc.) */
 .timeline-card h5 {
   font-size: 1.25rem !important;
   font-weight: 700;
 }
 
-/* Description sous le titre */
 .timeline-card p {
   font-size: 1rem !important;
   line-height: 1.6;
 }
 
-/* Icône à côté du titre */
 .timeline-icon {
   font-size: 1.5rem !important;
 }
@@ -217,7 +270,6 @@ a, button {
   transform: translateX(5px);
 }
 
-/* Le point lumineux sur la ligne */
 .timeline-dot {
   position: absolute;
   left: 8px;
@@ -227,7 +279,7 @@ a, button {
   border-radius: 50%;
   background: var(--bg-primary);
   border: 2px solid var(--color-cyan);
-  box-shadow: 0 0 12px var(--color-cyan);
+  box-shadow: 0 0 12px var(--color-cyan-glow);
   z-index: 2;
 }
 
@@ -238,17 +290,16 @@ a, button {
   background-color: var(--color-cyan);
 }
 
-/* Carte de contenu dans la timeline */
 .timeline-card {
   background-color: var(--bg-card);
-  border: 1px solid rgba(0, 180, 216, 0.15);
+  border: 1px solid var(--card-border);
   box-shadow: var(--card-shadow);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .timeline-card:hover {
-  border-color: var(--color-cyan);
-  box-shadow: 0 0 15px rgba(0, 180, 216, 0.2);
+  border-color: var(--color-blue);
+  box-shadow: 0 0 18px rgba(91, 107, 255, 0.28);
 }
 
 /* ==========================================
@@ -257,7 +308,7 @@ a, button {
 .title-underline {
   width: 60px;
   height: 4px;
-  background: var(--color-cyan);
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-violet));
   border-radius: 2px;
 }
 
@@ -266,19 +317,20 @@ a, button {
   border-radius: 16px;
   border: 1px solid var(--card-border);
   box-shadow: var(--card-shadow);
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .skills-card:hover {
   transform: translateY(-8px);
-  border-color: var(--color-cyan);
+  border-color: var(--color-blue);
+  box-shadow: 0 0 22px rgba(91, 107, 255, 0.25);
 }
 
 .icon-box {
   width: 60px;
   height: 60px;
-  border-radius: 50%;
-  background: rgba(0, 180, 216, 0.1);
+  border-radius: 16px;
+  background: rgba(91, 107, 255, 0.14);
   color: var(--accent-text);
   font-size: 1.5rem;
 }
@@ -294,25 +346,25 @@ a, button {
 }
 
 /* ==========================================
-   5. PROJETS & CARTES (HAUTEUR ET STYLE)
+   5. PROJETS & CARTES
    ========================================== */
 .project-card {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   border: 1px solid var(--card-border) !important;
 }
 
-/* Hauteur personnalisée pour des cartes plus grandes/élancées */
 .project-card-custom {
   min-height: 480px;
 }
 
 .project-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4) !important;
+  border-color: var(--color-blue) !important;
+  box-shadow: 0 0 26px rgba(91, 107, 255, 0.3) !important;
 }
 
 [data-theme="light"] .project-card:hover {
-  box-shadow: 0 10px 25px rgba(0, 119, 182, 0.2) !important;
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.2) !important;
 }
 
 .project-img-wrapper {
@@ -333,10 +385,10 @@ a, button {
 }
 
 .project-tech-badge {
-  background-color: rgba(0, 180, 216, 0.15) !important;
+  background-color: var(--pill-bg) !important;
   color: var(--accent-text) !important;
   font-weight: 500;
-  border: 1px solid rgba(0, 180, 216, 0.3);
+  border: 1px solid var(--card-border);
 }
 
 /* ==========================================
@@ -352,9 +404,9 @@ a, button {
 
 .contact-form .form-control:focus {
   background-color: var(--input-bg-focus);
-  border-color: var(--color-cyan);
+  border-color: var(--color-blue);
   color: var(--text-main);
-  box-shadow: 0 0 8px var(--color-cyan-glow);
+  box-shadow: 0 0 10px rgba(91, 107, 255, 0.35);
 }
 
 .contact-form .form-control::placeholder {
