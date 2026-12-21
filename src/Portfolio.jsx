@@ -8,12 +8,12 @@ import CaseStudy from "./CaseStudy";
 import TiltCard from "./TiltCard";
 
 // Importations des images depuis le dossier assets
-import myphoto from "./assets/Tanjona.jpeg";
-import planteImg from "./assets/plante.png";
-import biblioImg from "./assets/biblio.png";
-import centreImg from "./assets/centre.png";
-import portfolioImg from "./assets/potfolio.png";
-import yayaImg from "./assets/yaya.png";
+import myphoto from "./assets/Tanjona.webp";
+import planteImg from "./assets/plante.webp";
+import biblioImg from "./assets/biblio.webp";
+import centreImg from "./assets/centre.webp";
+import portfolioImg from "./assets/potfolio.webp";
+import yayaImg from "./assets/yaya.webp";
 
 // Importations des icônes react-icons
 import {
