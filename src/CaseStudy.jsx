@@ -2,8 +2,12 @@ import React from "react";
 import { FaCheckCircle } from "react-icons/fa";
 import clientShot from "./assets/yaya-client.jpg";
 import courierShot from "./assets/yaya-courier.jpg";
+import iseraHome from "./assets/isera-home.webp";
+import iseraPublish from "./assets/isera-publish.webp";
+import iseraNews from "./assets/isera-news.webp";
+import iseraProfile from "./assets/isera-profile.webp";
 
-const CONTENT = {
+const YAYA = {
   fr: {
     kicker: "Étude de cas",
     title: "YAYA : livrer en négociant le prix",
@@ -96,6 +100,104 @@ const CONTENT = {
   },
 };
 
+const ISERA = {
+  fr: {
+    kicker: "Étude de cas",
+    title: "i-sera : petites annonces à Madagascar",
+    status: "En ligne (version web)",
+    problemTitle: "Le problème",
+    problem:
+      "Vendre ou acheter d'occasion se fait souvent dans des groupes de réseaux sociaux : annonces noyées dans le flux, peu de confiance entre inconnus, photos et descriptions à rédiger à la main.",
+    solutionTitle: "La solution",
+    solution:
+      "Une application où l'on publie une annonce en quelques secondes : on prend une photo et l'assistant IA remplit le titre, la description et la catégorie. Acheteurs et vendeurs se contactent par messagerie intégrée.",
+    features: [
+      "Annonces avec photos, catégories, recherche et filtres",
+      "Remplissage automatique de l'annonce à partir d'une photo (IA)",
+      "Messagerie en temps réel entre acheteur et vendeur",
+      "Fil d'actualités avec publications, mentions J'aime et commentaires",
+      "Favoris, notifications dans l'application et profil avec avis",
+      "Appels audio et vidéo (expérimental)",
+    ],
+    roleTitle: "Mon rôle",
+    role: "Projet réalisé seul : conception de l'interface, développement de l'application Flutter, base de données Supabase et mise en ligne.",
+    archTitle: "Architecture",
+    arch: [
+      { title: "Application", lines: ["Flutter (compilé pour le web)", "Dart", "Compatible mobile et ordinateur"] },
+      { title: "Backend Supabase", lines: ["Authentification", "PostgreSQL", "Stockage des photos"] },
+      { title: "Temps réel", lines: ["Messagerie instantanée", "Notifications", "WebRTC pour les appels"] },
+      { title: "Fonctions serveur", lines: ["Assistant IA (Gemini)", "Suppression de compte", "Envoi d'emails (Brevo)"] },
+    ],
+    securityTitle: "Sécurité",
+    security: [
+      "Règles d'accès (RLS) dans la base de données",
+      "Clés secrètes uniquement dans les fonctions serveur, jamais dans l'application",
+      "Validation des mots de passe et réinitialisation par email",
+      "Suppression de compte gérée côté serveur",
+    ],
+    learnedTitle: "Ce que j'ai appris",
+    learned: [
+      "Compiler une application Flutter pour le web et la mettre en ligne",
+      "Concevoir la messagerie et les notifications en temps réel",
+      "Appeler une IA depuis le serveur sans exposer la clé",
+      "Relire les alertes de sécurité de la base de données avant la mise en ligne",
+    ],
+    liveLabel: "Voir le site",
+    codeLabel: "Voir le code",
+    shots: ["Accueil", "Publier une annonce", "Actualités", "Profil"],
+  },
+  en: {
+    kicker: "Case study",
+    title: "i-sera: classified ads in Madagascar",
+    status: "Live (web version)",
+    problemTitle: "The problem",
+    problem:
+      "Buying and selling second-hand items often happens in social media groups: ads get buried in the feed, there is little trust between strangers, and photos and descriptions must be written by hand.",
+    solutionTitle: "The solution",
+    solution:
+      "An app where you post a listing in seconds: take a photo and the AI assistant fills in the title, description and category. Buyers and sellers talk through built-in messaging.",
+    features: [
+      "Listings with photos, categories, search and filters",
+      "Automatic listing fill-in from a photo (AI)",
+      "Real-time messaging between buyer and seller",
+      "News feed with posts, likes and comments",
+      "Favorites, in-app notifications and profile with reviews",
+      "Audio and video calls (experimental)",
+    ],
+    roleTitle: "My role",
+    role: "Solo project: interface design, Flutter app development, Supabase database and deployment.",
+    archTitle: "Architecture",
+    arch: [
+      { title: "App", lines: ["Flutter (built for the web)", "Dart", "Works on mobile and desktop"] },
+      { title: "Supabase backend", lines: ["Authentication", "PostgreSQL", "Photo storage"] },
+      { title: "Realtime", lines: ["Instant messaging", "Notifications", "WebRTC for calls"] },
+      { title: "Server functions", lines: ["AI assistant (Gemini)", "Account deletion", "Email sending (Brevo)"] },
+    ],
+    securityTitle: "Security",
+    security: [
+      "Row-level security (RLS) in the database",
+      "Secret keys only in server functions, never in the app",
+      "Password validation and reset by email",
+      "Account deletion handled on the server",
+    ],
+    learnedTitle: "What I learned",
+    learned: [
+      "Building a Flutter app for the web and putting it online",
+      "Designing real-time messaging and notifications",
+      "Calling an AI from the server without exposing the key",
+      "Reviewing database security alerts before going live",
+    ],
+    liveLabel: "Visit the site",
+    codeLabel: "View the code",
+    shots: ["Home", "Create a listing", "News", "Profile"],
+  },
+};
+
+const CONTENT = { yaya: YAYA, isera: ISERA };
+const LIVE = { isera: "https://tanzynova-isera.netlify.app/" };
+const CODE = { isera: "https://github.com/tanjonaRaz/marketplace-app" };
+const ISERA_SHOTS = [iseraHome, iseraPublish, iseraNews, iseraProfile];
+
 const Block = ({ title, children }) => (
   <div className="mb-4">
     <h4 className="h5 fw-bold text-info mb-2">{title}</h4>
@@ -114,15 +216,25 @@ const CheckList = ({ items }) => (
   </div>
 );
 
-const CaseStudy = ({ lang }) => {
-  const c = CONTENT[lang] || CONTENT.fr;
+const CaseStudy = ({ lang, project = "yaya" }) => {
+  const set = CONTENT[project];
+  const c = set[lang] || set.fr;
+  const isYaya = project === "yaya";
 
   return (
-    <section id="yaya" className="container py-5">
+    <section id={project} className="container py-5">
       <div className="text-center mb-5">
         <h5 className="text-info text-uppercase fw-bold" style={{ letterSpacing: "2px" }}>{c.kicker}</h5>
         <h2 className="text-white fw-bold mb-3">{c.title}</h2>
         <span className="badge project-tech-badge px-3 py-2">{c.status}</span>
+        {LIVE[project] && (
+          <div className="mt-3 d-flex justify-content-center gap-3 flex-wrap">
+            <a href={LIVE[project]} target="_blank" rel="noopener noreferrer" className="cs-link mt-0">{c.liveLabel} &rarr;</a>
+            {CODE[project] && (
+              <a href={CODE[project]} target="_blank" rel="noopener noreferrer" className="cs-link mt-0">{c.codeLabel} &rarr;</a>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="row g-5 align-items-start">
@@ -140,16 +252,27 @@ const CaseStudy = ({ lang }) => {
         </div>
 
         <div className="col-lg-5">
-          <div className="cs-phones">
-            <figure className="cs-fig">
-              <div className="cs-phone"><img src={clientShot} alt={c.clientApp} loading="lazy" /></div>
-              <figcaption>{c.clientApp}</figcaption>
-            </figure>
-            <figure className="cs-fig cs-fig-low">
-              <div className="cs-phone"><img src={courierShot} alt={c.courierApp} loading="lazy" /></div>
-              <figcaption>{c.courierApp}</figcaption>
-            </figure>
-          </div>
+          {isYaya ? (
+            <div className="cs-phones">
+              <figure className="cs-fig">
+                <div className="cs-phone"><img src={clientShot} alt={c.clientApp} loading="lazy" /></div>
+                <figcaption>{c.clientApp}</figcaption>
+              </figure>
+              <figure className="cs-fig cs-fig-low">
+                <div className="cs-phone"><img src={courierShot} alt={c.courierApp} loading="lazy" /></div>
+                <figcaption>{c.courierApp}</figcaption>
+              </figure>
+            </div>
+          ) : (
+            <div className="cs-phones cs-phones-grid">
+              {ISERA_SHOTS.map((src, i) => (
+                <figure key={i} className={"cs-fig" + (i % 2 ? " cs-fig-low" : "")}>
+                  <div className="cs-phone"><img src={src} alt={c.shots[i]} loading="lazy" /></div>
+                  <figcaption>{c.shots[i]}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

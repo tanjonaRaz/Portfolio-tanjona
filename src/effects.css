@@ -336,7 +336,15 @@
 
 .cs-link:hover { color: var(--color-pink); }
 
+.cs-phones-grid {
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.cs-phones-grid .cs-phone { width: 150px; }
+
 @media (max-width: 575px) {
+  .cs-phones-grid .cs-phone { width: 120px; }
   .cs-phone { width: 130px; border-width: 5px; border-radius: 22px; }
   .cs-phones { gap: 14px; }
 }

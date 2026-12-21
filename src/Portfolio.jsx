@@ -14,6 +14,7 @@ import biblioImg from "./assets/biblio.webp";
 import centreImg from "./assets/centre.webp";
 import portfolioImg from "./assets/potfolio.webp";
 import yayaImg from "./assets/yaya.webp";
+import iseraImg from "./assets/isera.webp";
 
 // Importations des icônes react-icons
 import {
@@ -93,6 +94,10 @@ const translations = {
           titre: "YAYA – Plateforme de livraison",
           description: "Plateforme de livraison pour Madagascar avec négociation du prix entre clients et livreurs : deux applications mobiles (client et livreur), connexion par SMS, suivi GPS en direct, chat et tableau de bord d'administration sécurisé avec double authentification.",
         },
+        isera: {
+          titre: "i-sera – Petites annonces",
+          description: "Application de petites annonces pour Madagascar, en ligne sur le web : publication d'annonces avec photos, remplissage automatique par IA à partir d'une photo, messagerie en temps réel, fil d'actualités, favoris et profils.",
+        },
         plantes: {
           titre: "Boutique de plantes en ligne",
           description: "Conception et développement d'un site web e-commerce complet pour la vente et la livraison de plantes d'intérieur.",
@@ -132,6 +137,7 @@ const translations = {
     footer: "Toujours en apprentissage continu",
     backToTop: "Retour en haut",
     caseLink: "Voir l'étude de cas",
+    liveLink: "Voir le site",
     intro: { skip: "Passer" },
   },
 
@@ -200,6 +206,10 @@ const translations = {
           titre: "YAYA – Delivery platform",
           description: "Delivery platform for Madagascar with price negotiation between clients and couriers: two mobile apps (client and courier), SMS sign-in, live GPS tracking, chat and a secure admin dashboard with two-factor authentication.",
         },
+        isera: {
+          titre: "i-sera – Classified ads",
+          description: "Classified-ads app for Madagascar, live on the web: listings with photos, AI auto-fill from a photo, real-time messaging, news feed, favorites and profiles.",
+        },
         plantes: {
           titre: "Online plant shop",
           description: "Design and development of a complete e-commerce website for selling and delivering indoor plants.",
@@ -239,6 +249,7 @@ const translations = {
     footer: "Always learning",
     backToTop: "Back to top",
     caseLink: "View the case study",
+    liveLink: "Visit the site",
     intro: { skip: "Skip" },
   },
 };
@@ -573,7 +584,7 @@ const Competences = () => {
     {
       titre: t.skills.frontend,
       icone: <FaCode />,
-      skills: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "React Native", "Expo", "Vue.js", "Tailwind CSS", "Bootstrap5", "MapLibre"]
+      skills: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "React Native", "Expo", "Vue.js", "Tailwind CSS", "Bootstrap5", "MapLibre", "Flutter", "Dart"]
     },
     {
       titre: t.skills.backend,
@@ -631,6 +642,7 @@ const Competences = () => {
    ========================================== */
 const PROJECT_DATA = [
   { id: "yaya", caseStudy: "#yaya", techs: ["React Native", "Expo", "TypeScript", "Supabase", "PostgreSQL", "Firebase", "React", "Vite"], image: yayaImg },
+  { id: "isera", caseStudy: "#isera", live: "https://tanzynova-isera.netlify.app/", techs: ["Flutter", "Dart", "Supabase", "PostgreSQL", "WebRTC"], image: iseraImg },
   { id: "plantes", techs: ["PHP", "HTML", "CSS", "Bootstrap", "JavaScript"], image: planteImg },
   { id: "biblio", techs: ["PHP", "CSS", "MySQL"], image: biblioImg },
   { id: "centre", techs: ["C#", ".NET", "SQL Server"], image: centreImg },
@@ -682,6 +694,11 @@ const Parcours = () => {
                   {projet.caseStudy && (
                     <a href={projet.caseStudy} className="cs-link">
                       {t.caseLink} &rarr;
+                    </a>
+                  )}
+                  {projet.live && (
+                    <a href={projet.live} target="_blank" rel="noopener noreferrer" className="cs-link ms-3">
+                      {t.liveLink} &rarr;
                     </a>
                   )}
 
@@ -895,7 +912,9 @@ const Portfolio = () => {
 
         <Parcours />
 
-        <CaseStudy lang={lang} />
+        <CaseStudy lang={lang} project="yaya" />
+
+        <CaseStudy lang={lang} project="isera" />
 
         <Contact />
 
