@@ -6,6 +6,10 @@ import iseraHome from "./assets/isera-home.webp";
 import iseraPublish from "./assets/isera-publish.webp";
 import iseraNews from "./assets/isera-news.webp";
 import iseraProfile from "./assets/isera-profile.webp";
+import campusHome from "./assets/campus-home.webp";
+import campusAssistant from "./assets/campus-assistant.webp";
+import campusTimetable from "./assets/campus-timetable.webp";
+import campusStats from "./assets/campus-stats.webp";
 
 const YAYA = {
   fr: {
@@ -116,16 +120,17 @@ const ISERA = {
       "Remplissage automatique de l'annonce à partir d'une photo (IA)",
       "Messagerie en temps réel entre acheteur et vendeur",
       "Fil d'actualités avec publications, mentions J'aime et commentaires",
-      "Favoris, notifications dans l'application et profil avec avis",
+      "Favoris, notifications (Firebase) et profil avec avis",
+      "Partage d'annonces et enregistrement des photos dans la galerie",
       "Appels audio et vidéo (expérimental)",
     ],
     roleTitle: "Mon rôle",
     role: "Projet réalisé seul : conception de l'interface, développement de l'application Flutter, base de données Supabase et mise en ligne.",
     archTitle: "Architecture",
     arch: [
-      { title: "Application", lines: ["Flutter (compilé pour le web)", "Dart", "Compatible mobile et ordinateur"] },
+      { title: "Application", lines: ["Flutter et Dart", "Version web et Android", "Cache d'images et stockage local"] },
       { title: "Backend Supabase", lines: ["Authentification", "PostgreSQL", "Stockage des photos"] },
-      { title: "Temps réel", lines: ["Messagerie instantanée", "Notifications", "WebRTC pour les appels"] },
+      { title: "Temps réel", lines: ["Messagerie instantanée", "Notifications push (Firebase)", "WebRTC pour les appels"] },
       { title: "Fonctions serveur", lines: ["Assistant IA (Gemini)", "Suppression de compte", "Envoi d'emails (Brevo)"] },
     ],
     securityTitle: "Sécurité",
@@ -138,6 +143,7 @@ const ISERA = {
     learnedTitle: "Ce que j'ai appris",
     learned: [
       "Compiler une application Flutter pour le web et la mettre en ligne",
+      "Intégrer les notifications push avec Firebase Cloud Messaging",
       "Concevoir la messagerie et les notifications en temps réel",
       "Appeler une IA depuis le serveur sans exposer la clé",
       "Relire les alertes de sécurité de la base de données avant la mise en ligne",
@@ -161,16 +167,17 @@ const ISERA = {
       "Automatic listing fill-in from a photo (AI)",
       "Real-time messaging between buyer and seller",
       "News feed with posts, likes and comments",
-      "Favorites, in-app notifications and profile with reviews",
+      "Favorites, notifications (Firebase) and profile with reviews",
+      "Listing sharing and saving photos to the gallery",
       "Audio and video calls (experimental)",
     ],
     roleTitle: "My role",
     role: "Solo project: interface design, Flutter app development, Supabase database and deployment.",
     archTitle: "Architecture",
     arch: [
-      { title: "App", lines: ["Flutter (built for the web)", "Dart", "Works on mobile and desktop"] },
+      { title: "App", lines: ["Flutter and Dart", "Web and Android builds", "Image cache and local storage"] },
       { title: "Supabase backend", lines: ["Authentication", "PostgreSQL", "Photo storage"] },
-      { title: "Realtime", lines: ["Instant messaging", "Notifications", "WebRTC for calls"] },
+      { title: "Realtime", lines: ["Instant messaging", "Push notifications (Firebase)", "WebRTC for calls"] },
       { title: "Server functions", lines: ["AI assistant (Gemini)", "Account deletion", "Email sending (Brevo)"] },
     ],
     securityTitle: "Security",
@@ -183,6 +190,7 @@ const ISERA = {
     learnedTitle: "What I learned",
     learned: [
       "Building a Flutter app for the web and putting it online",
+      "Integrating push notifications with Firebase Cloud Messaging",
       "Designing real-time messaging and notifications",
       "Calling an AI from the server without exposing the key",
       "Reviewing database security alerts before going live",
@@ -193,10 +201,102 @@ const ISERA = {
   },
 };
 
-const CONTENT = { yaya: YAYA, isera: ISERA };
+const CAMPUS = {
+  fr: {
+    kicker: "Étude de cas",
+    title: "Campus Razafy : gérer une université au même endroit",
+    status: "Projet de démonstration, en cours de finalisation",
+    problemTitle: "Le problème",
+    problem:
+      "Dans beaucoup d'établissements, l'emploi du temps, les notes, les demandes administratives et les stages vivent dans des outils séparés, des tableurs ou des messages. Chacun cherche l'information au mauvais endroit.",
+    solutionTitle: "La solution",
+    solution:
+      "Une seule plateforme, avec un espace adapté à chaque rôle : l'étudiant consulte son emploi du temps et ses notes, l'enseignant saisit ses évaluations, l'administration pilote les classes, les salles et les comptes. Un assistant IA répond aux questions sur les cours de la personne connectée.",
+    features: [
+      "Trois rôles (étudiant, enseignant, administrateur) avec des espaces séparés",
+      "Emplois du temps par classe, groupe, enseignant et salle",
+      "Évaluations, notes et statistiques de réussite",
+      "Demandes des étudiants, offres et candidatures de stage",
+      "Notifications et paramètres de l'établissement",
+      "Assistant IA (Gemini) qui connaît les matières et l'emploi du temps de l'utilisateur",
+    ],
+    roleTitle: "Mon rôle",
+    role: "Projet personnel : conception, base de données, API, interface et tests, du premier écran jusqu'au script de déploiement.",
+    archTitle: "Architecture",
+    arch: [
+      { title: "Interface web", lines: ["React 19 et TypeScript", "Tailwind CSS 4, Vite", "Tests Vitest et MSW"] },
+      { title: "API", lines: ["FastAPI", "SQLAlchemy 2 et Alembic", "Architecture en couches"] },
+      { title: "Base de données", lines: ["PostgreSQL", "Migrations versionnées", "Sauvegarde et restauration"] },
+      { title: "Assistant IA", lines: ["API Gemini", "Contexte limité à l'utilisateur", "Clé uniquement côté serveur"] },
+    ],
+    securityTitle: "Sécurité",
+    security: [
+      "Jetons d'accès courts et jetons de rafraîchissement renouvelés, stockés dans un cookie HttpOnly",
+      "Mots de passe hachés, limitation des tentatives de connexion",
+      "Mot de passe oublié par lien à usage unique et à durée limitée",
+      "Changement obligatoire du mot de passe temporaire à la première connexion",
+      "Accès contrôlé par rôle sur chaque route de l'API",
+    ],
+    learnedTitle: "Ce que j'ai appris",
+    learned: [
+      "Organiser un backend en couches testables (routeurs, services, dépôts)",
+      "Écrire plus de 950 tests côté serveur et plus de 450 côté interface",
+      "Faire évoluer une base de données en production avec des migrations",
+      "Donner du contexte à une IA sans exposer de données d'autres utilisateurs",
+    ],
+    shots: ["Accueil", "Assistant IA", "Emploi du temps", "Statistiques"],
+  },
+  en: {
+    kicker: "Case study",
+    title: "Campus Razafy: running a university in one place",
+    status: "Demo project, being finalized",
+    problemTitle: "The problem",
+    problem:
+      "In many institutions, timetables, grades, administrative requests and internships live in separate tools, spreadsheets or messages. Everyone looks for information in the wrong place.",
+    solutionTitle: "The solution",
+    solution:
+      "One platform with a space for each role: students check their timetable and grades, teachers enter their assessments, administration manages classes, rooms and accounts. An AI assistant answers questions about the signed-in person's courses.",
+    features: [
+      "Three roles (student, teacher, administrator) with separate spaces",
+      "Timetables by class, group, teacher and room",
+      "Assessments, grades and success statistics",
+      "Student requests, internship offers and applications",
+      "Notifications and institution settings",
+      "AI assistant (Gemini) that knows the user's subjects and timetable",
+    ],
+    roleTitle: "My role",
+    role: "Personal project: design, database, API, interface and tests, from the first screen to the deployment script.",
+    archTitle: "Architecture",
+    arch: [
+      { title: "Web interface", lines: ["React 19 and TypeScript", "Tailwind CSS 4, Vite", "Vitest and MSW tests"] },
+      { title: "API", lines: ["FastAPI", "SQLAlchemy 2 and Alembic", "Layered architecture"] },
+      { title: "Database", lines: ["PostgreSQL", "Versioned migrations", "Backup and restore"] },
+      { title: "AI assistant", lines: ["Gemini API", "Context limited to the user", "Key kept server-side only"] },
+    ],
+    securityTitle: "Security",
+    security: [
+      "Short-lived access tokens and rotated refresh tokens in an HttpOnly cookie",
+      "Hashed passwords, login attempt rate limiting",
+      "Password reset through a single-use, time-limited link",
+      "Temporary passwords must be replaced at first sign-in",
+      "Role-based access control on every API route",
+    ],
+    learnedTitle: "What I learned",
+    learned: [
+      "Structuring a backend in testable layers (routers, services, repositories)",
+      "Writing over 950 server-side tests and over 450 interface tests",
+      "Evolving a production database with migrations",
+      "Giving an AI context without exposing other users' data",
+    ],
+    shots: ["Home", "AI assistant", "Timetable", "Statistics"],
+  },
+};
+
+const CONTENT = { yaya: YAYA, isera: ISERA, campus: CAMPUS };
 const LIVE = { isera: "https://tanzynova-isera.netlify.app/" };
 const CODE = { isera: "https://github.com/tanjonaRaz/marketplace-app" };
 const ISERA_SHOTS = [iseraHome, iseraPublish, iseraNews, iseraProfile];
+const CAMPUS_SHOTS = [campusHome, campusAssistant, campusTimetable, campusStats];
 
 const Block = ({ title, children }) => (
   <div className="mb-4">
@@ -262,6 +362,17 @@ const CaseStudy = ({ lang, project = "yaya" }) => {
                 <div className="cs-phone"><img src={courierShot} alt={c.courierApp} loading="lazy" /></div>
                 <figcaption>{c.courierApp}</figcaption>
               </figure>
+            </div>
+          ) : project === "campus" ? (
+            <div className="d-flex flex-column gap-3">
+              {CAMPUS_SHOTS.map((src, i) => (
+                <figure key={i} className="m-0">
+                  <div className="rounded-3 overflow-hidden shadow">
+                    <img src={src} alt={c.shots[i]} loading="lazy" className="img-fluid d-block w-100" />
+                  </div>
+                  <figcaption className="text-secondary small text-center mt-1">{c.shots[i]}</figcaption>
+                </figure>
+              ))}
             </div>
           ) : (
             <div className="cs-phones cs-phones-grid">

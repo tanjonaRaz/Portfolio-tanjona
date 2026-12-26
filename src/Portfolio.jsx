@@ -9,12 +9,9 @@ import TiltCard from "./TiltCard";
 
 // Importations des images depuis le dossier assets
 import myphoto from "./assets/Tanjona.webp";
-import planteImg from "./assets/plante.webp";
-import biblioImg from "./assets/biblio.webp";
-import centreImg from "./assets/centre.webp";
-import portfolioImg from "./assets/potfolio.webp";
 import yayaImg from "./assets/yaya.webp";
 import iseraImg from "./assets/isera.webp";
+import campusImg from "./assets/campus.webp";
 
 // Importations des icônes react-icons
 import {
@@ -22,7 +19,7 @@ import {
   FaLinkedin, FaWhatsapp, FaGithub, FaPaperPlane,
   FaUsers, FaHeart, FaComments, FaLightbulb, FaBookOpen, FaGamepad,
   FaMapMarkerAlt, FaUser, FaPhoneAlt, FaLanguage,
-  FaCheckCircle, FaDownload, FaEnvelope, FaSun, FaMoon
+  FaCheckCircle, FaDownload, FaEnvelope, FaSun, FaMoon, FaMobileAlt
 } from "react-icons/fa";
 
 /* ==========================================
@@ -83,6 +80,7 @@ const translations = {
     skills: {
       title: "Mes Compétences",
       frontend: "Frontend",
+      mobile: "Mobile",
       backend: "Backend",
       design: "Design",
       tools: "Outils",
@@ -98,21 +96,9 @@ const translations = {
           titre: "i-sera – Petites annonces",
           description: "Application de petites annonces pour Madagascar, en ligne sur le web : publication d'annonces avec photos, remplissage automatique par IA à partir d'une photo, messagerie en temps réel, fil d'actualités, favoris et profils.",
         },
-        plantes: {
-          titre: "Boutique de plantes en ligne",
-          description: "Conception et développement d'un site web e-commerce complet pour la vente et la livraison de plantes d'intérieur.",
-        },
-        biblio: {
-          titre: "Gestion de bibliothèque",
-          description: "Système interne de gestion permettant d'enregistrer les emprunts, de suivre le stock de livres et d'administrer les abonnés.",
-        },
-        centre: {
-          titre: "Gestion de centre de formation",
-          description: "Application C# facilitant le suivi des formateurs, l'émargement des étudiants et la gestion administrative du centre de formation.",
-        },
-        portfolio: {
-          titre: "Mon Portfolio React",
-          description: "Création d'un portfolio moderne, interactif et responsive pour présenter mes compétences, mes projets et mon parcours.",
+        campus: {
+          titre: "Campus Razafy : plateforme universitaire",
+          description: "Plateforme de gestion d'une université pour étudiants, enseignants et administration : emplois du temps, notes, demandes, stages, notifications, statistiques et assistant IA qui connaît les matières et l'emploi du temps de chacun. Sécurité renforcée et plus de 950 tests côté serveur.",
         },
       },
     },
@@ -195,6 +181,7 @@ const translations = {
     skills: {
       title: "My Skills",
       frontend: "Frontend",
+      mobile: "Mobile",
       backend: "Backend",
       design: "Design",
       tools: "Tools",
@@ -210,21 +197,9 @@ const translations = {
           titre: "i-sera – Classified ads",
           description: "Classified-ads app for Madagascar, live on the web: listings with photos, AI auto-fill from a photo, real-time messaging, news feed, favorites and profiles.",
         },
-        plantes: {
-          titre: "Online plant shop",
-          description: "Design and development of a complete e-commerce website for selling and delivering indoor plants.",
-        },
-        biblio: {
-          titre: "Library management",
-          description: "Internal management system to record loans, track the book stock and manage members.",
-        },
-        centre: {
-          titre: "Training center management",
-          description: "C# application to track trainers, record student attendance and handle the center's administration.",
-        },
-        portfolio: {
-          titre: "My React Portfolio",
-          description: "A modern, interactive and responsive portfolio showcasing my skills, projects and background.",
+        campus: {
+          titre: "Campus Razafy: university platform",
+          description: "University management platform for students, teachers and administration: timetables, grades, requests, internships, notifications, statistics and an AI assistant that knows each person's subjects and schedule. Hardened security and over 950 server-side tests.",
         },
       },
     },
@@ -447,7 +422,7 @@ const About = () => {
               <small className="text-secondary text-uppercase fw-semibold" style={{ fontSize: "0.75rem" }}>{a.statProjects}</small>
             </div>
             <div className="col-4">
-              <h2 className="display-6 fw-bold text-info mb-0">15+</h2>
+              <h2 className="display-6 fw-bold text-info mb-0">20+</h2>
               <small className="text-secondary text-uppercase fw-semibold" style={{ fontSize: "0.75rem" }}>{a.statTechs}</small>
             </div>
           </div>
@@ -584,7 +559,12 @@ const Competences = () => {
     {
       titre: t.skills.frontend,
       icone: <FaCode />,
-      skills: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "React Native", "Expo", "Vue.js", "Tailwind CSS", "Bootstrap5", "MapLibre", "Flutter", "Dart"]
+      skills: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Vue.js", "Tailwind CSS", "Bootstrap5"]
+    },
+    {
+      titre: t.skills.mobile,
+      icone: <FaMobileAlt />,
+      skills: ["Flutter", "Dart", "React Native", "Expo", "MapLibre", "Android SDK", "Firebase Cloud Messaging", "WebRTC"]
     },
     {
       titre: t.skills.backend,
@@ -599,7 +579,7 @@ const Competences = () => {
     {
       titre: t.skills.tools,
       icone: <FaWrench />,
-      skills: ["Git", "GitHub", "pnpm", "Vite", "Xamp", "Node.js", "VS Code", "Android SDK", "Vercel", "Netlify"]
+      skills: ["Git", "GitHub", "pnpm", "Vite", "Xamp", "Node.js", "VS Code", "Vercel", "Netlify"]
     }
   ];
 
@@ -612,7 +592,7 @@ const Competences = () => {
 
       <div className="row g-4 justify-content-center">
         {categories.map((cat, idx) => (
-          <div key={idx} className="col-12 col-sm-6 col-lg-3">
+          <div key={idx} className="col-12 col-sm-6 col-lg-4">
             <div className="skills-card text-center p-4 h-100 d-flex flex-column align-items-center">
 
               <div className="icon-box d-flex align-items-center justify-content-center mb-3">
@@ -642,11 +622,8 @@ const Competences = () => {
    ========================================== */
 const PROJECT_DATA = [
   { id: "yaya", caseStudy: "#yaya", techs: ["React Native", "Expo", "TypeScript", "Supabase", "PostgreSQL", "Firebase", "React", "Vite"], image: yayaImg },
-  { id: "isera", caseStudy: "#isera", live: "https://tanzynova-isera.netlify.app/", techs: ["Flutter", "Dart", "Supabase", "PostgreSQL", "WebRTC"], image: iseraImg },
-  { id: "plantes", techs: ["PHP", "HTML", "CSS", "Bootstrap", "JavaScript"], image: planteImg },
-  { id: "biblio", techs: ["PHP", "CSS", "MySQL"], image: biblioImg },
-  { id: "centre", techs: ["C#", ".NET", "SQL Server"], image: centreImg },
-  { id: "portfolio", techs: ["React", "Vite", "Bootstrap", "CSS"], image: portfolioImg },
+  { id: "isera", caseStudy: "#isera", live: "https://tanzynova-isera.netlify.app/", techs: ["Flutter", "Dart", "Supabase", "PostgreSQL", "Firebase", "WebRTC"], image: iseraImg },
+  { id: "campus", caseStudy: "#campus", techs: ["React", "TypeScript", "Tailwind CSS", "FastAPI", "PostgreSQL", "Gemini API"], image: campusImg },
 ];
 
 const Parcours = () => {
@@ -915,6 +892,8 @@ const Portfolio = () => {
         <CaseStudy lang={lang} project="yaya" />
 
         <CaseStudy lang={lang} project="isera" />
+
+        <CaseStudy lang={lang} project="campus" />
 
         <Contact />
 
