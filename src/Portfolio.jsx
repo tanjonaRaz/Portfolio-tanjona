@@ -49,7 +49,7 @@ const translations = {
       title: "À PROPOS DE MOI",
       p1: (
         <>
-          Je suis un <b className="text-info">Développeur Passionné</b> spécialisé dans la création d'interfaces modernes et performantes. Curieux et rigoureux, je me consacre à la conception d'expériences web et mobiles fluides avec <b>React</b>, <b>React Native</b>, <b>Supabase</b> et <b>Vite</b>, tout en renforçant constamment mes compétences en back-end et bases de données.
+          Je suis un <b className="text-info">Développeur Passionné</b> spécialisé dans la création d'interfaces modernes et performantes. Curieux et rigoureux, je me consacre à la conception d'expériences web et mobiles fluides avec <b>React</b>, <b>React Native</b>, <b>Supabase</b>, <b>FastAPI</b>, <b>PostgreSQL</b> et <b>Vite</b>, tout en renforçant constamment mes compétences en back-end et bases de données.
         </>
       ),
       p2: "Mon objectif est d'allier clarté du code et efficacité pour concevoir des applications fiables et évolutives.",
@@ -63,7 +63,7 @@ const translations = {
       email: "Email",
       phone: "Tél",
       studies: "Niveau d'études",
-      studiesValue: "L3 en Informatique",
+      studiesValue: "L3 en Informatique à Fianarantsoa",
       languages: "Langues",
       languagesValue: "Anglais, Français, Malagasy",
       availability: "Disponibilité",
@@ -150,7 +150,7 @@ const translations = {
       title: "ABOUT ME",
       p1: (
         <>
-          I am a <b className="text-info">Passionate Developer</b> specialized in building modern, high-performance interfaces. Curious and rigorous, I design smooth web and mobile experiences with <b>React</b>, <b>React Native</b>, <b>Supabase</b> and <b>Vite</b>, while constantly strengthening my back-end and database skills.
+          I am a <b className="text-info">Passionate Developer</b> specialized in building modern, high-performance interfaces. Curious and rigorous, I design smooth web and mobile experiences with <b>React</b>, <b>React Native</b>, <b>Supabase</b>, <b>FastAPI</b>, <b>PostgreSQL</b> and <b>Vite</b>, while constantly strengthening my back-end and database skills.
         </>
       ),
       p2: "My goal is to combine clean code and efficiency to build reliable, scalable applications.",
@@ -164,7 +164,7 @@ const translations = {
       email: "Email",
       phone: "Phone",
       studies: "Education level",
-      studiesValue: "Bachelor's, year 3 (L3), Computer Science",
+      studiesValue: "Bachelor's, year 3 (L3), Computer Science at Fianarantsoa",
       languages: "Languages",
       languagesValue: "English, French, Malagasy",
       availability: "Availability",
@@ -394,7 +394,7 @@ const Hero = () => {
 const softSkillIcons = [<FaUsers />, <FaHeart />, <FaComments />, <FaLightbulb />, <FaBookOpen />, <FaGamepad />];
 
 const About = () => {
-  const { t } = useSite();
+  const { t, lang } = useSite();
   const a = t.about;
 
   return (
@@ -459,7 +459,7 @@ const About = () => {
                 <FaMapMarkerAlt className="text-info fs-5" />
                 <div>
                   <strong className="text-secondary d-block small">{a.city}</strong>
-                  <span className="fw-semibold">Antsirabe</span>
+                  <span className="fw-semibold">{lang === "fr" ? "Fianarantsoa (originaire d'Antsirabe)" : "Fianarantsoa (from Antsirabe)"}</span>
                 </div>
               </li>
 
@@ -570,7 +570,7 @@ const Competences = () => {
     {
       titre: t.skills.backend,
       icone: <FaDatabase />,
-      skills: ["PHP", "MySQL", "PostgreSQL", "Supabase", "Firebase", "Node.js", "Python", "C#"]
+      skills: ["PHP", "MySQL", "PostgreSQL", "Supabase", "Firebase", "Node.js", "Python", "C#", "FastAPI", "SQLAlchemy", "Alembic"]
     },
     {
       titre: t.skills.design,
@@ -580,7 +580,7 @@ const Competences = () => {
     {
       titre: t.skills.tools,
       icone: <FaWrench />,
-      skills: ["Git", "GitHub", "pnpm", "Vite", "Xamp", "Node.js", "VS Code", "Vercel", "Netlify"]
+      skills: ["Git", "GitHub", "pnpm", "Vite", "Xamp", "Node.js", "VS Code", "Vercel", "Netlify", "Pytest", "Vitest"]
     }
   ];
 
