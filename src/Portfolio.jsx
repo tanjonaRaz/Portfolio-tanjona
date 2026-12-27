@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, useLayoutEffect, useMemo, createCon
 import emailjs from "@emailjs/browser";
 import "./App.css";
 import "./effects.css";
+import "./contact.css";
 import Intro from "./Intro";
 import FloatingCode from "./FloatingCode";
 import CaseStudy from "./CaseStudy";
@@ -700,9 +701,9 @@ const Contact = () => {
   const [status, setStatus] = useState("");
 
   const socialLinks = [
-    { nom: "LinkedIn", icone: <FaLinkedin />, url: "https://www.linkedin.com/in/tanjona-razafy-602955457/", badgeClass: "bg-primary" },
-    { nom: "WhatsApp", icone: <FaWhatsapp />, url: "https://wa.me/261342717371", badgeClass: "bg-success" },
-    { nom: "GitHub", icone: <FaGithub />, url: "https://github.com/tanjonaRaz", badgeClass: "bg-secondary" }
+    { nom: "LinkedIn", icone: <FaLinkedin />, url: "https://www.linkedin.com/in/tanjona-razafy-602955457/" },
+    { nom: "WhatsApp", icone: <FaWhatsapp />, url: "https://wa.me/261342717371" },
+    { nom: "GitHub", icone: <FaGithub />, url: "https://github.com/tanjonaRaz" },
   ];
 
   const sendEmail = (e) => {
@@ -730,112 +731,81 @@ const Contact = () => {
         <h2 className="text-white fw-bold">{c.title}</h2>
       </div>
 
-      <div className="row g-4 justify-content-center">
+      <div className="contact-card shadow-lg">
+        {/* COLONNE GAUCHE : presentation et moyens de contact */}
+        <aside className="contact-aside">
+          <span className="contact-badge">{t.about.availability} : {t.about.availabilityValue}</span>
+          <img src={myphoto} alt="Tanjona Razafy" className="contact-photo" />
+          <h3 className="contact-name">Tanjona Razafy</h3>
+          <p className="contact-role">{t.hero.role}</p>
+          <p className="contact-text">{c.text}</p>
 
-        {/* CARTE DE GAUCHE : COORDONNÉES */}
-        <div className="col-lg-6">
-          <div className="card h-100 p-4 border-0 rounded-4 shadow" style={{ backgroundColor: "var(--bg-card)", color: "var(--text-main)" }}>
-            <div className="row align-items-center h-100">
-              <div className="col-md-5 text-center mb-3 mb-md-0">
-                <img
-                  src={myphoto}
-                  alt="Tanjona Razafy"
-                  className="img-fluid rounded-3 object-fit-cover shadow"
-                  style={{ maxHeight: "250px", width: "100%" }}
-                />
+          <div className="contact-lines">
+            <a href="mailto:tanjonarazafy12@gmail.com" className="contact-line">
+              <FaEnvelope /> tanjonarazafy12@gmail.com
+            </a>
+            <a href="tel:+261342717371" className="contact-line">
+              <FaPhoneAlt /> +261 34 27 173 71
+            </a>
+          </div>
+
+          <div className="contact-socials">
+            {socialLinks.map((link) => (
+              <a key={link.nom} href={link.url} target="_blank" rel="noreferrer" className="contact-social" aria-label={link.nom} title={link.nom}>
+                {link.icone}
+              </a>
+            ))}
+          </div>
+        </aside>
+
+        {/* COLONNE DROITE : formulaire */}
+        <div className="contact-main">
+          <h3 className="text-white">{c.formTitle}</h3>
+
+          <form ref={formRef} onSubmit={sendEmail} className="contact-form">
+            <div className="row g-3">
+              <div className="col-md-6">
+                <label className="form-label small text-secondary fw-semibold">{c.name}</label>
+                <input type="text" name="user_name" className="form-control" placeholder={c.namePh} required />
               </div>
 
-              <div className="col-md-7">
-                <h3 className="fw-bold mb-3 text-white">Tanjona Razafy</h3>
+              <div className="col-md-6">
+                <label className="form-label small text-secondary fw-semibold">{c.email}</label>
+                <input type="email" name="user_email" className="form-control" placeholder="exemple@gmail.com" required />
+              </div>
 
-                <div className="mb-4">
-                  <div className="d-flex align-items-center justify-content-between mb-2">
-                    <span className="text-info fw-bold">+261 34 27 173 71</span>
-                    <a href="https://wa.me/261342717371" target="_blank" rel="noreferrer" className="badge bg-success text-decoration-none px-2 py-1">
-                      <FaWhatsapp className="me-1" /> WhatsApp
-                    </a>
-                  </div>
-                </div>
+              <div className="col-md-6">
+                <label className="form-label small text-secondary fw-semibold">{c.phone}</label>
+                <input type="text" name="user_phone" className="form-control" placeholder="+261 XX XX XXX XX" required />
+              </div>
 
-                <p className="text-secondary mb-4" style={{ fontSize: "0.9rem", lineHeight: "1.6" }}>
-                  {c.text}
-                </p>
+              <div className="col-md-6">
+                <label className="form-label small text-secondary fw-semibold">{c.subject}</label>
+                <input type="text" name="subject" className="form-control" placeholder={c.subjectPh} required />
+              </div>
 
-                <div className="d-flex align-items-center mb-3">
-                  <div className="bg-info rounded-3 p-2 d-flex align-items-center justify-content-center me-3" style={{ width: "35px", height: "35px" }}>
-                    <FaEnvelope className="text-white" />
-                  </div>
-                  <span className="text-secondary">tanjonarazafy12@gmail.com</span>
-                </div>
+              <div className="col-12">
+                <label className="form-label small text-secondary fw-semibold">{c.message}</label>
+                <textarea name="message" className="form-control" rows="5" placeholder={c.messagePh} required></textarea>
+              </div>
 
-                <div className="d-flex flex-wrap gap-2 mt-3">
-                  {socialLinks.map((link, i) => (
-                    <a key={i} href={link.url} target="_blank" rel="noreferrer" className={`badge ${link.badgeClass} text-decoration-none px-2 py-1 d-flex align-items-center gap-1`}>
-                      {link.icone} <span>{link.nom}</span>
-                    </a>
-                  ))}
-                </div>
+              <div className="col-12 mt-4">
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="btn btn-info contact-send w-100 text-white d-flex align-items-center justify-content-center gap-2"
+                >
+                  {status === "sending" ? c.sending : c.send} <FaPaperPlane />
+                </button>
+              </div>
+
+              <div className="col-12" aria-live="polite">
+                {status === "success" && <div className="alert alert-success mb-0 text-center">{c.success}</div>}
+                {status === "error" && <div className="alert alert-danger mb-0 text-center">{c.error}</div>}
               </div>
             </div>
-          </div>
+          </form>
         </div>
-
-        {/* CARTE DE DROITE : FORMULAIRE */}
-        <div className="col-lg-6">
-          <div className="card h-100 p-4 border-0 rounded-4 shadow" style={{ backgroundColor: "var(--bg-card)", color: "var(--text-main)" }}>
-            <h4 className="text-center mb-4 fw-bold text-white">{c.formTitle}</h4>
-
-            <form ref={formRef} onSubmit={sendEmail} className="contact-form">
-              <div className="row g-3">
-
-                <div className="col-md-6">
-                  <label className="form-label small text-secondary fw-semibold">{c.name}</label>
-                  <input type="text" name="user_name" className="form-control" placeholder={c.namePh} required />
-                </div>
-
-                <div className="col-md-6">
-                  <label className="form-label small text-secondary fw-semibold">{c.email}</label>
-                  <input type="email" name="user_email" className="form-control" placeholder="exemple@gmail.com" required />
-                </div>
-
-                <div className="col-md-6">
-                  <label className="form-label small text-secondary fw-semibold">{c.phone}</label>
-                  <input type="text" name="user_phone" className="form-control" placeholder="+261 XX XX XXX XX" required />
-                </div>
-
-                <div className="col-md-6">
-                  <label className="form-label small text-secondary fw-semibold">{c.subject}</label>
-                  <input type="text" name="subject" className="form-control" placeholder={c.subjectPh} required />
-                </div>
-
-                <div className="col-12">
-                  <label className="form-label small text-secondary fw-semibold">{c.message}</label>
-                  <textarea name="message" className="form-control" rows="4" placeholder={c.messagePh} required></textarea>
-                </div>
-
-                <div className="col-12 mt-4">
-                  <button
-                    type="submit"
-                    disabled={status === "sending"}
-                    className="btn btn-info w-100 py-2.5 text-white fw-bold d-flex align-items-center justify-content-center gap-2 rounded-3"
-                   
-                  >
-                    {status === "sending" ? c.sending : c.send} <FaPaperPlane />
-                  </button>
-                </div>
-
-                {status === "success" && (
-                  <div className="alert alert-success mt-3 text-center">{c.success}</div>
-                )}
-                {status === "error" && (
-                  <div className="alert alert-danger mt-3 text-center">{c.error}</div>
-                )}
-
-              </div>
-            </form>
-          </div>
-        </div>
-
       </div>
     </section>
   );
