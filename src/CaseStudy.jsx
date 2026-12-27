@@ -205,7 +205,7 @@ const CAMPUS = {
   fr: {
     kicker: "Étude de cas",
     title: "Campus Razafy : gérer une université au même endroit",
-    status: "Projet de démonstration, en cours de finalisation",
+    status: "Démo en ligne, en cours de finalisation",
     problemTitle: "Le problème",
     problem:
       "Dans beaucoup d'établissements, l'emploi du temps, les notes, les demandes administratives et les stages vivent dans des outils séparés, des tableurs ou des messages. Chacun cherche l'information au mauvais endroit.",
@@ -219,6 +219,7 @@ const CAMPUS = {
       "Demandes des étudiants, offres et candidatures de stage",
       "Notifications et paramètres de l'établissement",
       "Assistant IA (Gemini) qui connaît les matières et l'emploi du temps de l'utilisateur",
+      "Démo en ligne : compte étudiant etudiant1.demo@smartcampus.com, mot de passe Demo2026Campus (le premier chargement peut prendre une minute)",
     ],
     roleTitle: "Mon rôle",
     role: "Projet personnel : conception, base de données, API, interface et tests, du premier écran jusqu'au script de déploiement.",
@@ -249,7 +250,7 @@ const CAMPUS = {
   en: {
     kicker: "Case study",
     title: "Campus Razafy: running a university in one place",
-    status: "Demo project, being finalized",
+    status: "Live demo, being finalized",
     problemTitle: "The problem",
     problem:
       "In many institutions, timetables, grades, administrative requests and internships live in separate tools, spreadsheets or messages. Everyone looks for information in the wrong place.",
@@ -263,6 +264,7 @@ const CAMPUS = {
       "Student requests, internship offers and applications",
       "Notifications and institution settings",
       "AI assistant (Gemini) that knows the user's subjects and timetable",
+      "Live demo: student account etudiant1.demo@smartcampus.com, password Demo2026Campus (the first load can take a minute)",
     ],
     roleTitle: "My role",
     role: "Personal project: design, database, API, interface and tests, from the first screen to the deployment script.",
@@ -293,8 +295,8 @@ const CAMPUS = {
 };
 
 const CONTENT = { yaya: YAYA, isera: ISERA, campus: CAMPUS };
-const LIVE = { isera: "https://tanzynova-isera.netlify.app/" };
-const CODE = { isera: "https://github.com/tanjonaRaz/marketplace-app" };
+const LIVE = { isera: "https://tanzynova-isera.netlify.app/", campus: "https://campus-razafy.vercel.app/" };
+const CODE = { isera: "https://github.com/tanjonaRaz/marketplace-app", campus: "https://github.com/tanjonaRaz/campus-razafy" };
 const ISERA_SHOTS = [iseraHome, iseraPublish, iseraNews, iseraProfile];
 const CAMPUS_SHOTS = [campusHome, campusAssistant, campusTimetable, campusStats];
 

@@ -624,7 +624,7 @@ const Competences = () => {
 const PROJECT_DATA = [
   { id: "yaya", caseStudy: "#yaya", techs: ["React Native", "Expo", "TypeScript", "Supabase", "PostgreSQL", "Firebase", "React", "Vite"], image: yayaImg },
   { id: "isera", caseStudy: "#isera", live: "https://tanzynova-isera.netlify.app/", techs: ["Flutter", "Dart", "Supabase", "PostgreSQL", "Firebase", "WebRTC"], image: iseraImg },
-  { id: "campus", caseStudy: "#campus", techs: ["React", "TypeScript", "Tailwind CSS", "FastAPI", "PostgreSQL", "Gemini API"], image: campusImg },
+  { id: "campus", caseStudy: "#campus", live: "https://campus-razafy.vercel.app/", techs: ["React", "TypeScript", "Tailwind CSS", "FastAPI", "PostgreSQL", "Gemini API"], image: campusImg },
 ];
 
 const Parcours = () => {
